@@ -1,0 +1,218 @@
+import type { HomeCopy } from "./nl";
+
+export const en: HomeCopy = {
+  title: "Websites and software for business owners",
+  skip: "Skip to content",
+  nav: {
+    home: "Bera Labs",
+    main: "Main navigation",
+    open: "Open menu",
+    close: "Close menu",
+    language: "Language",
+    solutions: "Solutions",
+    industries: "Industries",
+    about: "About us",
+    contact: "Get in touch",
+    websites: "Custom design, development and care.",
+    core: "One modular workspace for your business.",
+    pulse: "Analytics, monitoring and insights.",
+    "voice-ai": "A digital receptionist for your business.",
+  },
+  hero: {
+    first: "A stronger website",
+    lead: "A",
+    focus: "smarter business",
+    text: "We build high-end websites and develop business software that helps you run your company, spot opportunities and grow.",
+    cta: "Explore our solutions",
+    secondary: "Discuss your website",
+  },
+  intro: {
+    title: "From your website to your daily work.",
+    body: "Start with a website or keep your current one. We’re developing Core for day-to-day operations, Pulse for insights and Voice AI for calls. Choose which parts you want to connect as they become available.",
+    alt: "Three layers showing a website, calendar and chart for Websites, Core and Pulse.",
+  },
+  sites: {
+    title: "A website that feels like you.",
+    body: "We design around your brand, optimise for search and speed, and make booking or requesting a quote easy on any screen. We can also look after hosting, maintenance and improvements.",
+    cta: "Discuss your website",
+    selector: "Concept websites",
+    preview: "Concept design",
+    salon: {
+      title: "Hair that feels like you.",
+      services: "Treatments",
+      about: "Our salon",
+      book: "Book a visit",
+      note: "Cuts, colour and care, tailored to your own style.",
+      alt: "Chestnut curls in warm light.",
+    },
+    motor: {
+      title: "Every detail counts.",
+      services: "Services",
+      about: "Our work",
+      book: "Book a consultation",
+      note: "Paint correction and ceramic coatings for your car.",
+      alt: "Polished graphite sports car in a detailing studio.",
+    },
+    coach: {
+      title: "Train with purpose.",
+      services: "Training",
+      about: "My approach",
+      book: "Meet your coach",
+      note: "Personal coaching for strength and conditioning.",
+      alt: "A runner sprinting in the morning sun.",
+    },
+  },
+  software: {
+    core: "Bring your website, brand, customers, bookings and marketing together in Core. Add modules and automate routine work as your business grows.",
+    pulse:
+      "Connect website traffic and search performance with customer behaviour and business results. See what brings customers in and what keeps them coming back.",
+    "voice-ai":
+      "While you’re with a customer, your digital receptionist could answer questions, arrange bookings and pass important calls to you.",
+    status: {
+      "in-development": "In development",
+      "early-access": "Early access",
+      available: "Available",
+    },
+    learn: "Explore",
+    access: "Request access to",
+    visit: "Open",
+    sample: "Sample data",
+    day: "Daily schedule",
+    date: "Thursday 14 May",
+    appointment: "Appointment",
+    new: "First visit",
+    returning: "Regular client",
+    treatments: ["Cut & style", "Balayage", "Colour consultation"],
+    notes: [
+      "Keep the existing length.",
+      "Warm colour with a natural blend.",
+      "Review the colour chart first.",
+    ],
+    analysis: "Overview",
+    period: "Period",
+    visits: "Visits",
+    bookings: "Bookings",
+    conversion: "Conversion",
+    month: "May",
+    periods: ["1 – 14 May", "15 – 28 May"],
+    from: "Booking sources",
+    direct: "Direct",
+    source: "Search",
+    popular: "Most viewed",
+  },
+  journey: {
+    label: "Working together",
+    title: "From first visit to next appointment.",
+    previous: "Previous step",
+    next: "Next step",
+    control: "Salon visit steps",
+    sample: "Illustrative workflow with fictional data. The connections shown are in development.",
+    steps: [
+      {
+        label: "A local search",
+        text: "Noor looks for a hairdresser nearby. Salon Lune catches her eye in the search results.",
+      },
+      {
+        label: "A first impression",
+        text: "On the website she gets a feel for the salon and browses the stylists’ work.",
+      },
+      {
+        label: "Choosing a service",
+        text: "Noor compares prices and checks how long each treatment takes. She chooses a cut and style.",
+      },
+      {
+        label: "Online or by phone",
+        text: "She books Thursday at 09:00. With Voice AI, she could book the same slot over the phone.",
+      },
+      {
+        label: "On the calendar",
+        text: "The booking appears in Core. The stylist can see who’s coming in and how much time to allow.",
+      },
+      {
+        label: "A personal touch",
+        text: "Noor’s preferences appear alongside the appointment. Afterwards the stylist can save a note about the products she used.",
+      },
+      {
+        label: "From visit to booking",
+        text: "Pulse shows which channels bring in bookings and which service gets the most attention.",
+      },
+      {
+        label: "Following up",
+        text: "Six weeks later, Core spots that Noor hasn’t booked again. Her stylist decides whether to send a reminder.",
+      },
+    ],
+    time: "Selected time",
+    confirmation: "Appointment booked",
+  },
+  sectors: {
+    title: "Who we design for.",
+    cta: "Explore this industry",
+    salon: {
+      name: "Salons & beauty",
+      text: "Show your treatments and make it easy for clients to choose an appointment.",
+      alt: "A stylist combing a client’s hair.",
+    },
+    motor: {
+      name: "Automotive & detailing",
+      text: "Show the difference between services, from a first polish to paint correction.",
+      alt: "A detailer polishing the bonnet of a classic car.",
+    },
+    coach: {
+      name: "Sport & coaching",
+      text: "Give people a feel for your training sessions and invite them to meet you.",
+      alt: "A coach guiding a client through a kettlebell exercise.",
+    },
+  },
+  about: {
+    title: "We’re Bera Labs.",
+    text: "We bring design, software engineering and cloud infrastructure together to build custom websites and software for business owners.",
+    detail:
+      "With Core, Pulse and Voice AI, we’re developing a single platform where you’ll be able to manage bookings and customer relationships, track performance and automate routine tasks.",
+    link: "More about Bera Labs",
+  },
+  faq: {
+    title: "Frequently asked questions.",
+    label: "The details",
+    items: [
+      {
+        q: "Can I just get a website?",
+        a: "Yes. We design and build standalone websites. Core, Pulse and Voice AI are optional.",
+      },
+      {
+        q: "Can I keep my existing domain name?",
+        a: "We’ll check where your domain is registered and what it takes to connect it to your new website.",
+      },
+      {
+        q: "Can I edit text and images myself?",
+        a: "We agree on who manages the content before we start. We’re exploring ways to let you edit selected copy and images through Core.",
+      },
+      {
+        q: "Can I use Core with my current website?",
+        a: "Core is designed to work independently. A connection depends on your website and the features available in Core.",
+      },
+      {
+        q: "Can I add features later?",
+        a: "Yes, we can review what you need together. The options depend on your website and the features available at the time.",
+      },
+      {
+        q: "Who handles hosting and maintenance?",
+        a: "Bera can handle hosting, maintenance and technical management. We agree on the scope with you.",
+      },
+      {
+        q: "How much does a Bera website cost?",
+        a: "The price depends on the design, number of pages and features you need. Tell us what you have in mind and we’ll discuss the options.",
+      },
+    ],
+  },
+  footer: {
+    title: "Let’s get to know you.",
+    text: "Tell us about your business and what you’d like to improve. Together we’ll find the right approach.",
+    about: "A technology company building custom websites and business software.",
+    company: "Company",
+    legal: "Legal",
+    terms: "Terms",
+    privacy: "Privacy",
+    top: "Back to top",
+    contact: "Contact",
+  },
+};

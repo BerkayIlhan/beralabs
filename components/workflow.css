@@ -1,0 +1,98 @@
+.intelligence {
+  background: #10141a;
+  color: #fff;
+  --line: #ffffff20;
+  --muted: #c2c3cc;
+  --signal: #aba6ff;
+}
+.intelligence[data-product="pulse"] {
+  background: #081b18;
+  --signal: #6ce3b9;
+}
+.intelligence .rail {
+  background: radial-gradient(
+    ellipse at 76% 72%,
+    color-mix(in srgb, var(--signal) 13%, transparent),
+    transparent 57%
+  );
+}
+.intelligence .eyebrow span,
+.insight .step {
+  background: var(--signal);
+}
+.intelligence h2 {
+  margin: 24px 0;
+}
+.insight {
+  display: grid;
+  gap: 24px;
+  padding: clamp(24px, 3vw, 50px);
+  background: #0b0e11b8;
+  border: 1px solid #ffffff2e;
+}
+.insight-rail {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+.insight-rail button {
+  font-size: 14px;
+  min-height: 44px;
+  color: #ceced1;
+  border-bottom: 2px solid transparent;
+}
+.insight-rail button[aria-pressed="true"] {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+.insight > div[aria-live] {
+  animation: replace 0.35s var(--ease);
+}
+.insight b {
+  display: inline;
+  font-size: 17px;
+  font-weight: 500;
+}
+.insight .product-mark {
+  color: var(--signal);
+  display: inline;
+  width: 22px;
+  height: 22px;
+  margin-right: 10px;
+}
+.insight p {
+  font-size: clamp(19px, 1.8vw, 30px);
+  line-height: 1.37;
+  letter-spacing: -0.035em;
+  margin-top: 20px;
+  text-wrap: pretty;
+  min-height: 5.48em;
+}
+.insight small {
+  color: #babcc0;
+  font-size: 13px;
+}
+.insight .text-link {
+  justify-self: start;
+  color: var(--signal);
+}
+@media (max-width: 620px) {
+  .insight {
+    gap: 18px;
+    padding: 16px;
+  }
+  .insight-rail {
+    gap: 6px;
+  }
+  .insight-rail button {
+    font-size: 11px;
+  }
+  .insight p {
+    font-size: 18px;
+  }
+  .insight small {
+    font-size: 12px;
+  }
+}

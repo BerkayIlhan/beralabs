@@ -1,0 +1,443 @@
+.salon-story {
+  --line: #393934;
+  background: #191917;
+  color: var(--paper);
+}
+.salon-story .rail {
+  padding: var(--space) var(--gutter);
+}
+.salon-story h2 {
+  max-width: 19ch;
+  font-size: clamp(44px, 4.3vw, 72px);
+  margin-top: 25px;
+}
+.story-grid {
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  align-items: center;
+  gap: 8%;
+  margin-top: clamp(44px, 4.5vw, 74px);
+}
+.story-steps > div {
+  border-top: 1px solid #484843;
+  position: relative;
+}
+.story-steps > div:last-child {
+  border-bottom: 1px solid #484843;
+}
+.story-steps .selected::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 50px;
+  height: 2px;
+  background: var(--brand);
+}
+.story-steps button {
+  color: #b4b4ac;
+  font-size: clamp(19px, 1.85vw, 30px);
+  letter-spacing: -0.035em;
+  display: flex;
+  text-align: left;
+  gap: 20px;
+  align-items: baseline;
+  width: 100%;
+  line-height: 1.2;
+  padding-block: 22px;
+}
+.story-steps .selected button,
+.story-steps button:hover {
+  color: white;
+}
+.story-steps .mono {
+  font-size: 12px;
+}
+.story-steps .selected .mono {
+  color: #ff8855;
+}
+.step-content strong,
+.step-content[aria-hidden="true"] {
+  display: none;
+}
+.story-steps p {
+  margin: -6px 0 0 36px;
+  color: #cccac3;
+  font-size: clamp(15px, 1.17vw, 18px);
+  line-height: 1.56;
+  max-width: 41ch;
+  padding-bottom: 26px;
+  animation: replace 0.3s var(--ease);
+}
+.story-preview {
+  min-width: 0;
+}
+.story-frame {
+  display: grid;
+  place-items: center;
+  padding: 5.5%;
+  height: clamp(398px, 33vw, 512px);
+  border: 1px solid #ffffff0f;
+  background:
+    radial-gradient(#ffffff20 0.7px, transparent 1px) 0 0/13px 13px,
+    linear-gradient(132deg, #393933, #232321);
+  container-type: inline-size;
+}
+.story-screen {
+  width: 100%;
+  max-width: 525px;
+  animation: replace 0.38s var(--ease);
+}
+.story-frame[data-view="1"] .story-screen {
+  max-width: 660px;
+}
+.story-screen .concept {
+  aspect-ratio: 1.72;
+}
+.story-screen .sample-ui {
+  --product: var(--core);
+}
+.story-screen > * {
+  box-shadow: 0 18px 44px #0002;
+}
+.salon-book {
+  background: #f8f3eb;
+  color: #322318;
+  padding: clamp(20px, 7cqi, 34px);
+  margin: auto;
+  max-width: 384px;
+  font-size: 15px;
+}
+.salon-book strong {
+  display: block;
+  font: 400 40px/1 var(--editorial);
+  text-align: center;
+  letter-spacing: -0.04em;
+  margin-bottom: 24px;
+}
+.salon-book > div,
+.salon-book p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 14px;
+  border-top: 1px solid #d9cdbf;
+}
+.salon-book b {
+  font-weight: 530;
+}
+.salon-book > div:has(b) {
+  justify-content: space-between;
+}
+.salon-book p {
+  background: #38271e;
+  color: #fff4ea;
+  justify-content: center;
+  margin-top: 12px;
+}
+.booking-share {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  border-block-start: 1px solid #e6ebe8;
+  padding-top: 12px;
+  margin-bottom: 14px;
+}
+.source-row {
+  display: grid;
+  grid-template-columns: 29% 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.source-row div {
+  height: 9px;
+  background: #edf3f0;
+}
+.source-row i {
+  display: block;
+  height: 100%;
+  background: #008163;
+}
+.source-row b {
+  text-align: right;
+  width: 3ch;
+}
+.popular {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  border-top: 1px solid #e6ebe8;
+  padding-top: 16px;
+  font-size: 13px;
+}
+.story-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.story-controls span {
+  font-size: 10px;
+  color: #d4d2cb;
+  margin-right: auto;
+}
+.story-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid #61615a;
+  border-radius: 3px;
+}
+.story-controls button:hover {
+  background: #f7f6f2;
+  color: #161615;
+}
+.story-note {
+  margin-top: 32px;
+  color: #adaca5;
+  font-size: 14px;
+  max-width: 65ch;
+}
+@container (max-width:500px) {
+  .story-screen .concept {
+    aspect-ratio: 1.22;
+  }
+  .source-row {
+    font-size: 12px;
+    grid-template-columns: 90px 1fr auto;
+  }
+}
+@media (max-width: 1060px) {
+  .story-grid {
+    gap: 5%;
+    grid-template-columns: 40% minmax(0, 1fr);
+  }
+  .story-steps button {
+    padding-block: 19px;
+    gap: 12px;
+  }
+  .story-steps p {
+    margin-left: 28px;
+  }
+  .story-frame {
+    padding: 4%;
+  }
+}
+@media (max-width: 860px) {
+  .story-grid {
+    display: block;
+    margin-top: 34px;
+  }
+  .story-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 8px;
+  }
+  .story-steps > div {
+    display: contents;
+  }
+  .story-steps button {
+    border-top: 2px solid #484843;
+    padding-block: 15px;
+    position: relative;
+    grid-row: 1;
+    justify-content: center;
+  }
+  .story-steps .selected button {
+    border-color: var(--brand);
+  }
+  .story-steps .mono {
+    font-size: 14px;
+  }
+  .story-steps .step-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .story-steps .selected::before {
+    display: none;
+  }
+  .step-content {
+    grid-area: 2/1/3/-1;
+    padding-top: 10px;
+  }
+  .step-content[aria-hidden="true"] {
+    display: block;
+    visibility: hidden;
+  }
+  .step-content strong {
+    display: block;
+    font-weight: 480;
+    letter-spacing: -0.03em;
+    font-size: 23px;
+  }
+  .story-steps p {
+    max-width: 56ch;
+    margin: 10px 0 0;
+    padding: 0;
+    font-size: 16px;
+  }
+  .story-preview {
+    margin-top: 28px;
+  }
+  .story-note {
+    margin-top: 24px;
+    font-size: 13px;
+  }
+  .story-frame {
+    height: 450px;
+  }
+}
+@media (max-width: 560px) {
+  .salon-story h2 {
+    font-size: var(--heading);
+  }
+  .story-frame {
+    margin-inline: calc(-1 * var(--gutter));
+    height: 365px;
+  }
+  .story-screen .concept {
+    aspect-ratio: 1.32;
+    max-height: 320px;
+  }
+  .story-controls .mono {
+    font-size: 9px;
+  }
+  .step-content strong {
+    font-size: 21px;
+  }
+  .salon-book {
+    font-size: 14px;
+  }
+  .salon-book strong {
+    margin-bottom: 20px;
+  }
+}
+.salon-story .story-note {
+  max-width: 80ch;
+  margin-top: 18px;
+}
+.salon-story .story-grid {
+  margin-top: 38px;
+  align-items: start;
+}
+.story-preview {
+  position: sticky;
+  top: 106px;
+}
+.story-steps button {
+  font-size: clamp(18px, 1.6vw, 26px);
+  padding-block: 15px;
+}
+.story-steps p {
+  padding-bottom: 18px;
+  margin-top: 0;
+}
+.journey-record strong {
+  font-size: clamp(26px, 8cqi, 38px);
+}
+@media (max-width: 860px) {
+  .story-preview {
+    position: static;
+  }
+  .story-steps {
+    grid-template-columns: repeat(8, 1fr);
+    column-gap: 4px;
+  }
+  .story-steps button {
+    padding-block: 12px;
+  }
+  .story-steps .mono {
+    font-size: 12px;
+  }
+  .salon-story .story-grid {
+    margin-top: 24px;
+  }
+  .step-content {
+    grid-column: 1/-1;
+  }
+  .story-steps p {
+    padding-bottom: 0;
+    margin-top: 8px;
+  }
+}
+.search-hit {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 6%;
+  padding-block: 16px;
+  border-top: 1px solid #d9cdbf;
+}
+.search-hit img {
+  width: 32%;
+  aspect-ratio: 1/1.1;
+  object-fit: cover;
+}
+.search-hit strong {
+  margin: 0 0 7px;
+  text-align: left;
+  font-size: clamp(28px, 8cqi, 42px);
+}
+.search-hit small {
+  font-size: 12px;
+}
+.search-hit + p {
+  color: inherit;
+  background: transparent;
+  padding-bottom: 0;
+  margin: 0;
+  justify-content: start;
+}
+.salon-book.book-route {
+  padding-block: 20px;
+}
+.book-route nav {
+  display: flex;
+  gap: 24px;
+  padding-bottom: 9px;
+}
+.book-route button {
+  font-weight: 550;
+  min-height: 42px;
+  border-bottom: 2px solid transparent;
+  color: #645a54;
+}
+.book-route button[aria-pressed="true"] {
+  border-color: #b7461b;
+  color: #201511;
+}
+.book-route button:focus-visible {
+  outline-color: #a73817;
+}
+.book-route section p {
+  padding: 10px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.book-route section p:nth-child(2) {
+  color: inherit;
+  background: #f0e2d3;
+}
+.book-route section b {
+  font-size: 13px;
+  display: block;
+  margin-top: 12px;
+}
+@media (max-width: 560px) {
+  .salon-story .search-hit strong {
+    margin-bottom: 5px;
+  }
+  .journey-record > div {
+    padding-block: 12px;
+  }
+}

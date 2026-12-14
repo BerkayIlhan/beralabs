@@ -1,0 +1,118 @@
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 8%;
+  align-items: start;
+  border-bottom: 1px solid var(--line);
+}
+.contact h1 {
+  font-size: clamp(50px, 5.65vw, 90px);
+  margin: 28px 0;
+}
+.contact .intro {
+  max-width: 35ch;
+}
+.contact-status,
+.contact > div .text-link {
+  margin-top: 36px;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 42ch;
+}
+.message label {
+  display: grid;
+  gap: 9px;
+  font-weight: 510;
+  font-size: 15px;
+  min-width: 0;
+}
+.message input,
+.message select,
+.message textarea {
+  font-size: 16px;
+  font-weight: 400;
+  background: #fff;
+  border: 1px solid #878981;
+  border-radius: 4px;
+  padding: 12px;
+  width: 100%;
+  min-width: 0;
+}
+.message textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.contact-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-block: 22px;
+}
+.message .actions {
+  margin-top: 24px;
+}
+.message p {
+  color: var(--muted);
+  font-size: 14px;
+  min-height: 24px;
+  margin-top: 12px;
+}
+@media (max-width: 980px) {
+  .contact {
+    gap: 5%;
+  }
+  .contact-fields {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-block: 44px;
+  }
+  .contact h1 {
+    font-size: clamp(43px, 11vw, 64px);
+    margin: 22px 0;
+  }
+  .contact-status {
+    margin-top: 18px;
+    padding-top: 16px;
+    font-size: 14px;
+  }
+  .message .actions {
+    gap: 15px;
+  }
+}
+.message {
+  min-width: 0;
+}
+.message .updates {
+  margin-top: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.message .updates input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 2px;
+  accent-color: var(--ink);
+}
+.contact h1.display {
+  font-size: clamp(50px, 5.9vw, 92px);
+}
+.contact .text-link {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  .contact h1.display {
+    font-size: clamp(42px, 11vw, 62px);
+  }
+}

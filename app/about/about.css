@@ -1,0 +1,48 @@
+.studio-intro + .studio-intro {
+  border-top: 1px solid var(--line);
+}
+.studio-intro p + p,
+.studio-intro .text-link {
+  margin-top: 20px;
+}
+.text-hero {
+  text-align: center;
+}
+.text-hero .eyebrow,
+.text-hero .actions {
+  justify-content: center;
+}
+.text-hero .product-name {
+  font-size: 26px;
+}
+.text-hero h1.display {
+  font-size: clamp(57px, 7vw, 118px);
+  margin: 26px auto;
+  max-width: 20ch;
+}
+.text-hero .intro {
+  max-width: 54ch;
+  margin: auto;
+}
+.text-hero .actions {
+  margin-top: 28px;
+}
+.catalog-list {
+  padding-top: 0;
+}
+.catalog-list .cross-product:first-child {
+  border-top: 1px solid var(--line);
+}
+.catalog-list small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+@media (max-width: 620px) {
+  .text-hero h1.display {
+    font-size: clamp(44px, 11.4vw, 60px);
+  }
+  .text-hero .actions {
+    gap: 6px;
+  }
+}
