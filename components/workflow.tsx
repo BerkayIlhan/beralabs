@@ -46,7 +46,7 @@ export function Opportunity({ locale: l, pulse = false }: { locale: Locale; puls
             "Noor komt meestal na zes weken terug. Er staat nog geen afspraak en Lina heeft donderdag een plek vrij.",
           ],
           [
-            "Core · Persoonlijke assistent",
+            "Flow · Persoonlijke assistent",
             "Noor wil herinneringen ontvangen. Stel haar donderdag om 09.00 uur voor en laat haar zelf de afspraak bevestigen.",
           ],
           [
@@ -60,7 +60,7 @@ export function Opportunity({ locale: l, pulse = false }: { locale: Locale; puls
             "Noor usually returns after six weeks. She hasn’t booked again and Lina has a free slot on Thursday.",
           ],
           [
-            "Core · Personal assistant",
+            "Flow · Personal assistant",
             "Noor opted into reminders. Suggest Thursday at 09:00 and let her confirm the booking herself.",
           ],
           [
@@ -72,9 +72,7 @@ export function Opportunity({ locale: l, pulse = false }: { locale: Locale; puls
     <section className="intelligence" data-product={pulse ? "pulse" : "core"}>
       <div className="rail pad-lab split-lab">
         <div>
-          <Eyebrow>
-            {pulse ? "Pulse Intelligence" : nl ? "AI-assistent in Core" : "Core AI assistant"}
-          </Eyebrow>
+          <Eyebrow>{pulse ? "Pulse Intelligence" : "Flow in Core"}</Eyebrow>
           <h2 className="display">
             {pulse
               ? nl

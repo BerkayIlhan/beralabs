@@ -6,19 +6,17 @@ export type SoftwareId = Exclude<ProductId, "websites">;
 export const paths = {
   home: "/",
   products: "/products",
+  pricing: "/pricing",
   websites: "/products/websites",
   core: "/products/core",
   pulse: "/products/pulse",
-  "voice-ai": "/products/voice-ai",
-  salon: "/industries/salons-beauty",
-  motor: "/industries/automotive-detailing",
-  coach: "/industries/sport-coaching",
+  echo: "/products/echo",
   about: "/about",
   contact: "/contact",
   privacy: "/privacy",
   terms: "/terms",
 } satisfies Record<
-  ProductId | Concept | "home" | "about" | "contact" | "privacy" | "terms" | "products",
+  ProductId | "home" | "about" | "contact" | "privacy" | "terms" | "products" | "pricing",
   string
 >;
 export type PageId = keyof typeof paths;
@@ -26,8 +24,6 @@ export const pageIds = Object.keys(paths) as PageId[];
 export function url(lang: Locale, page: PageId) {
   return lang === "nl" ? paths[page] : page === "home" ? "/en" : "/en" + paths[page];
 }
-export function contact(lang: Locale, id: ProductId | Concept) {
-  return (
-    url(lang, "contact") + "?" + (concepts.some((c) => c === id) ? "industry" : "product") + "=" + id
-  );
+export function contact(lang: Locale, id: ProductId | "hosting" | "flow") {
+  return url(lang, "contact") + "?product=" + id;
 }

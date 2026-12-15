@@ -1,4 +1,4 @@
-.studio-intro + .studio-intro {
+.studio-intro.ticks {
   border-top: 1px solid var(--line);
 }
 .studio-intro p + p,
@@ -15,8 +15,8 @@
 .text-hero .product-name {
   font-size: 26px;
 }
-.text-hero h1.display {
-  font-size: clamp(57px, 7vw, 118px);
+.text-hero h1 {
+  font-size: clamp(49px, 5.65vw, 94px);
   margin: 26px auto;
   max-width: 20ch;
 }
@@ -28,10 +28,13 @@
   margin-top: 28px;
 }
 .catalog-list {
-  padding-top: 0;
+  padding-block: calc(var(--space) * 0.65);
 }
 .catalog-list .cross-product:first-child {
   border-top: 1px solid var(--line);
+}
+.catalog-list .cross-product:hover {
+  color: var(--muted);
 }
 .catalog-list small {
   display: block;
@@ -39,8 +42,8 @@
   color: var(--muted);
 }
 @media (max-width: 620px) {
-  .text-hero h1.display {
-    font-size: clamp(44px, 11.4vw, 60px);
+  .text-hero h1 {
+    font-size: clamp(36px, 9.5vw, 58px);
   }
   .text-hero .actions {
     gap: 6px;

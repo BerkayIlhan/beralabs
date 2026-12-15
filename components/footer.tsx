@@ -1,47 +1,44 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { company, products, productIds, availability } from "@/lib/site";
-import { url, contact, concepts, type Locale, type PageId } from "@/lib/home/locales";
+import { url, contact, type Locale, type PageId } from "@/lib/home/locales";
 import type { HomeCopy } from "@/lib/home/nl";
 import { Wordmark } from "./identity";
-import Landscape from "./home/landscape";
+import copper from "@/assets/copper-wide.webp";
 
 export default function Footer({ t, locale: l, page }: { t: HomeCopy; locale: Locale; page: PageId }) {
   const product = productIds.find((id) => id === page);
-  const industry = concepts.find((id) => id === page);
   const planned = product && availability(product).state === "in-development";
   const nl = l === "nl";
-  const title = planned
-    ? (nl ? "Denk mee over " : "Help shape ") + products[product].name + "."
-    : industry
-      ? nl
-        ? "Wat kunnen we voor je doen?"
-        : "How can we help?"
-      : t.footer.title;
+  const title = planned ? (
+    (nl ? "Denk mee over " : "Help shape ") + products[product].name + "."
+  ) : (
+    <>
+      {t.footer.title} <em>{t.footer.focus}</em>
+    </>
+  );
   const body = planned
     ? nl
       ? "Waar loop je nu tegenaan? Vertel ons wat je nodig hebt en geef aan of je op de hoogte wilt blijven."
       : "What takes up your time today? Tell us what you need and whether you’d like product updates."
     : t.footer.text;
-  const target = page === "home" ? "websites" : product || industry;
+  const target = page === "home" ? "websites" : product;
   const link = target ? contact(l, target) : url(l, "contact");
   const cta = planned
     ? (nl ? "Toon interesse in " : "Register interest in ") + products[product].name
-    : industry
+    : target === "websites"
       ? nl
-        ? "Bespreek jouw website"
-        : "Discuss your website"
-      : target === "websites"
-        ? nl
-          ? "Bespreek jouw nieuwe website"
-          : "Discuss your new website"
-        : t.nav.contact;
+        ? "Bespreek jouw nieuwe website"
+        : "Discuss your new website"
+      : t.nav.contact;
   return (
-    <footer className="lab-close">
+    <footer className="lab-close lab-night">
+      <Image className="close-art" src={copper} alt="" unoptimized />
       <div className="rail">
         {page !== "contact" && (
           <div className="lab-invite">
-            <h2 className="display">{title}</h2>
+            <h2>{title}</h2>
             <p className="intro">{body}</p>
             <Link className="action accent" href={link}>
               {cta}
@@ -64,17 +61,11 @@ export default function Footer({ t, locale: l, page }: { t: HomeCopy; locale: Lo
                 {products[id].name}
               </Link>
             ))}
-          </nav>
-          <nav aria-label={t.nav.industries}>
-            <h2 className="mono">{t.nav.industries}</h2>
-            {concepts.map((id) => (
-              <Link key={id} href={url(l, id)}>
-                {t.sectors[id].name}
-              </Link>
-            ))}
+            <Link href={url(l, "home") + "#flow"}>Flow</Link>
           </nav>
           <nav aria-label={t.footer.company}>
             <h2 className="mono">{t.footer.company}</h2>
+            <Link href={url(l, "pricing")}>{t.nav.pricing}</Link>
             <Link href={url(l, "about")}>{t.nav.about}</Link>
             <Link href={url(l, "home") + "#faq"}>FAQ</Link>
             <Link href={url(l, "contact")}>{t.footer.contact}</Link>
@@ -97,7 +88,6 @@ export default function Footer({ t, locale: l, page }: { t: HomeCopy; locale: Lo
       </div>
       <div className="end-art" aria-hidden="true">
         <span>{company.fullName}</span>
-        <Landscape inverse />
       </div>
     </footer>
   );

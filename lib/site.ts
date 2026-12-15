@@ -27,8 +27,8 @@ export const products = {
     mark: "M0 15 6 9v14l-6 6V15Zm8-6 6-6v22l-6 6V9Zm8 0 6-6v20l-6 6V9Zm8 4 6-6v10l-6 6V13Z",
     availability: { state: "in-development" },
   },
-  "voice-ai": {
-    name: "Voice AI",
+  echo: {
+    name: "Echo",
     mark: "M1 14h4v8H1zM7.5 8h4v19h-4zM14 2h4v28h-4zM20.5 6h4v19h-4zM27 11h4v9h-4z",
     availability: { state: "in-development" },
   },

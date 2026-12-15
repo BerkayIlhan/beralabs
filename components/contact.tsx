@@ -1,8 +1,17 @@
 import { Suspense } from "react";
 import Message from "@/app/contact/message";
 import { company } from "@/lib/site";
+import { planNames, services } from "@/lib/pricing";
 import { Eyebrow } from "./identity";
 import type { Content } from "@/lib/products";
+
+const servicePlans = services.flatMap((service) =>
+  service.plans.map(({ id }) => ({
+    product: service.id,
+    id,
+    name: planNames[id],
+  })),
+);
 
 export default function Contact({ locale, t }: Content) {
   const nl = locale === "nl";
@@ -10,7 +19,7 @@ export default function Contact({ locale, t }: Content) {
     <section className="rail pad-lab contact">
       <div>
         <Eyebrow>{t.footer.contact} · Bera Labs</Eyebrow>
-        <h1 className="display">{nl ? "Waar wil je aan werken?" : "What are you working on?"}</h1>
+        <h1>{nl ? "Waar wil je aan werken?" : "What are you working on?"}</h1>
         <p className="intro">
           {nl
             ? "Vertel ons over je bedrijf en wat er beter kan. Je kunt een website bespreken of aangeven welk product je wilt volgen."
@@ -29,7 +38,7 @@ export default function Contact({ locale, t }: Content) {
         )}
       </div>
       <Suspense fallback={<p>{nl ? "Formulier laden…" : "Loading form…"}</p>}>
-        <Message locale={locale} sectors={t.sectors} email={company.email} />
+        <Message locale={locale} email={company.email} plans={servicePlans} />
       </Suspense>
     </section>
   );

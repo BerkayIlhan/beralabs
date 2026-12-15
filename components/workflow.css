@@ -1,13 +1,12 @@
 .intelligence {
-  background: #10141a;
+  background: var(--shadow);
   color: #fff;
   --line: #ffffff20;
-  --muted: #c2c3cc;
-  --signal: #aba6ff;
+  --muted: var(--stone);
+  --signal: var(--core-accent);
 }
 .intelligence[data-product="pulse"] {
-  background: #081b18;
-  --signal: #6ce3b9;
+  --signal: var(--pulse-accent);
 }
 .intelligence .rail {
   background: radial-gradient(
@@ -56,7 +55,6 @@
   font-weight: 500;
 }
 .insight .product-mark {
-  color: var(--signal);
   display: inline;
   width: 22px;
   height: 22px;

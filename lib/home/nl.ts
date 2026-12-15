@@ -8,13 +8,13 @@ export const nl = {
     close: "Menu sluiten",
     language: "Taal",
     solutions: "Oplossingen",
-    industries: "Branches",
+    pricing: "Prijzen",
     about: "Over ons",
     contact: "Neem contact op",
     websites: "Ontwerp, bouw en beheer op maat.",
     core: "Je bedrijf in één modulaire omgeving.",
     pulse: "Analyse, monitoring en groeikansen.",
-    "voice-ai": "Een digitale receptionist voor je bedrijf.",
+    echo: "Een digitale receptionist voor je bedrijf.",
   },
   hero: {
     first: "Een sterkere website",
@@ -26,13 +26,29 @@ export const nl = {
   },
   intro: {
     title: "Van je website tot je bedrijfsvoering.",
-    body: "Begin met een website op maat of behoud je huidige site. We ontwikkelen Core voor je bedrijfsvoering, Pulse voor inzicht en Voice AI voor telefoongesprekken. Jij kiest straks welke onderdelen je koppelt.",
+    body: "Start met een website of behoud je huidige site. Straks beheer je je bedrijf in Core, meet je wat werkt met Pulse en laat je Echo de telefoon opnemen. Flow helpt je om inzichten om te zetten in acties.",
     alt: "Drie lagen met een website, een agenda en een grafiek voor Websites, Core en Pulse.",
+  },
+  ecosystem: {
+    intro:
+      "We bouwen websites op maat. De software die we ontwikkelen kun je straks ook aan je bestaande site koppelen.",
+    websites: "Laat klanten je werk zien en direct een afspraak maken.",
+    core: "Beheer je agenda, klanten en website op één plek.",
+    pulse: "Zie hoe klanten je vinden en waar ze afhaken.",
+    echo: "Neemt op en plant afspraken in.",
+    flow: "Stelt acties voor op basis van je data.",
+    booking: "Eén boeking, drie lagen.",
+    choose: "Een klant kiest online een behandeling en een tijd.",
+    plan: "De afspraak komt in je agenda en bij de klantgegevens.",
+    measure: "Je ziet hoeveel bezoekers de boeking afronden.",
   },
   sites: {
     title: "Websites met een eigen gezicht.",
     body: "We vertalen je merk naar een snelle, vindbare website. Op elk scherm kunnen klanten makkelijk boeken of een offerte aanvragen. Ook hosting, onderhoud en verbeteringen kunnen we verzorgen.",
     cta: "Bespreek je website",
+    future: "In ontwikkeling · Zelf je website aanpassen met Core",
+    studio:
+      "In Website Studio kun je straks teksten, beelden en huisstijl beheren. Met Core Playground kies je uit goedgekeurde onderdelen en indelingen. Bekijk het resultaat op desktop en mobiel, publiceer of herstel een eerdere versie. We werken ook aan een webshop en A/B-tests met Pulse.",
     selector: "Voorbeeldwebsites",
     preview: "Conceptontwerp",
     salon: {
@@ -61,11 +77,10 @@ export const nl = {
     },
   },
   software: {
-    core: "Van websitebeheer en branding tot afspraken, klanten, marketing en automatisering. Core brengt je digitale bedrijfsvoering samen in één omgeving die met je onderneming meegroeit.",
+    core: "Beheer straks je website, huisstijl en klantgegevens op één plek. Breid Core uit met planning, teambeheer, een webshop of campagnes voor vaste klanten. Flow helpt je de volgende stap te bepalen.",
     pulse:
-      "Van websitebezoekers en zoekprestaties tot klantgedrag en bedrijfsresultaten. Pulse brengt je belangrijkste inzichten samen en helpt je ontdekken waar nieuwe kansen liggen.",
-    "voice-ai":
-      "Terwijl jij een klant helpt, kan je digitale receptionist straks vragen beantwoorden, afspraken inplannen en gesprekken aan je doorgeven.",
+      "Ontdek hoe klanten je vinden, waar ze afhaken en wat beter kan. Pulse brengt zoekposities, technische gezondheid en concurrenten in beeld. Met een A/B-test vergelijk je twee versies van je website.",
+    echo: "Terwijl jij een klant helpt, kan Echo straks vragen beantwoorden, afspraken boeken of verzetten en een terugbelverzoek vastleggen.",
     status: {
       "in-development": "In ontwikkeling",
       "early-access": "Vroege toegang",
@@ -120,7 +135,7 @@ export const nl = {
       },
       {
         label: "Online of telefonisch boeken",
-        text: "Noor kiest donderdag om 09.00 uur. Via Voice AI zou ze diezelfde afspraak telefonisch kunnen maken.",
+        text: "Noor kiest donderdag om 09.00 uur. Via Echo zou ze diezelfde afspraak telefonisch kunnen maken.",
       },
       {
         label: "In de agenda",
@@ -136,36 +151,43 @@ export const nl = {
       },
       {
         label: "Tijd voor een vervolg",
-        text: "Zes weken later ziet Core dat er nog geen vervolgafspraak is. De stylist beslist of ze een herinnering wil sturen.",
+        text: "Zes weken later ziet Flow in Core dat Noor nog geen nieuwe afspraak heeft. Flow zet een herinnering klaar. De stylist beslist of ze die verstuurt.",
       },
     ],
     time: "Gekozen tijd",
     confirmation: "Afspraak ingepland",
   },
   sectors: {
-    title: "Voor wie we werken.",
-    cta: "Ontdek de branche",
     salon: {
       name: "Salons & beauty",
-      text: "Laat je behandelingen zien en maak het klanten makkelijk om een afspraak te kiezen.",
       alt: "Een kapper kamt het haar van een klant.",
     },
     motor: {
       name: "Automotive & detailing",
-      text: "Laat het verschil tussen behandelingen zien, van een eerste poetsbeurt tot lakcorrectie.",
-      alt: "Een detailer poetst de motorkap van een klassieker.",
     },
     coach: {
       name: "Sport & coaching",
-      text: "Geef een indruk van je trainingen en nodig nieuwe sporters uit voor een kennismaking.",
-      alt: "Een coach begeleidt een sporter bij een oefening met een kettlebell.",
     },
+  },
+  expertise: {
+    label: "Onze expertise",
+    title: "Elke onderneming is anders.",
+    focus: "Jouw website ook.",
+    body: "Van zelfstandige ondernemers tot groeiende organisaties. Wij bouwen websites die passen bij jouw merk, doelgroep en ambities, ongeacht de branche.",
+    items: [
+      ["Design op maat", "Een unieke uitstraling die aansluit bij jouw merk."],
+      ["Performance", "Snelle, responsive en technisch sterke websites."],
+      ["Vindbaarheid", "Een solide technische SEO-fundering."],
+      ["Hosting & onderhoud", "Betrouwbare infrastructuur en doorlopend beheer."],
+      ["Conversiegericht", "Ontworpen om bezoekers om te zetten in klanten."],
+      ["Toekomstbestendig", "Gebouwd om mee te groeien met jouw onderneming."],
+    ],
   },
   about: {
     title: "Wij zijn Bera Labs.",
     text: "We combineren design, softwareontwikkeling en cloudinfrastructuur om websites op maat en bedrijfssoftware voor ondernemers te bouwen.",
     detail:
-      "Met Core, Pulse en Voice AI werken we aan één platform waarmee je straks je planning en klantcontact beheert, je resultaten volgt en terugkerende taken automatiseert.",
+      "Met Core, Pulse, Echo en Flow werken we aan één platform waarmee je straks je planning en klantcontact beheert, je resultaten volgt en terugkerende taken automatiseert.",
     link: "Meer over Bera Labs",
   },
   faq: {
@@ -174,7 +196,7 @@ export const nl = {
     items: [
       {
         q: "Kan ik alleen een website laten maken?",
-        a: "Ja. We ontwerpen en bouwen ook losse websites. Core, Pulse en Voice AI zijn optioneel.",
+        a: "Ja. We ontwerpen en bouwen ook losse websites. Core, Pulse en Echo zijn optioneel.",
       },
       {
         q: "Kan ik mijn bestaande domeinnaam behouden?",
@@ -203,7 +225,8 @@ export const nl = {
     ],
   },
   footer: {
-    title: "Laten we kennismaken.",
+    title: "Laten we",
+    focus: "kennismaken.",
     text: "Vertel ons over je bedrijf en wat je wilt verbeteren. Dan kijken we samen wat daarbij past.",
     about: "Technologiebedrijf voor websites op maat en bedrijfssoftware.",
     company: "Bedrijf",

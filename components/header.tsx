@@ -7,6 +7,7 @@ import "@/app/home.css";
 import "@/app/products/products.css";
 import "@/app/contact/contact.css";
 import "@/app/about/about.css";
+import "@/app/editorial.css";
 
 const display = localFont({
   src: [
@@ -39,8 +40,10 @@ export function Frame({
       <a className="skip" href="#main">
         {t.skip}
       </a>
-      <Navigation t={t.nav} locale={locale} page={page} sectors={t.sectors} />
-      <main id="main">{children}</main>
+      <Navigation t={t.nav} locale={locale} page={page} />
+      <main id="main" className={page === "contact" ? "lab-night" : undefined}>
+        {children}
+      </main>
       <Footer t={t} locale={locale} page={page} />
     </div>
   );

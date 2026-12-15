@@ -4,26 +4,32 @@ import { useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowUpRight, Copy, Download } from "lucide-react";
 import { productIds, products } from "@/lib/site";
-
-import { concepts, type Locale } from "@/lib/home/locales";
-import type { HomeCopy } from "@/lib/home/nl";
+import type { Locale } from "@/lib/home/locales";
 
 export default function Message({
   email,
   locale,
-  sectors,
+  plans,
 }: {
   email: string | null;
   locale: Locale;
-  sectors: HomeCopy["sectors"];
+  plans: { product: string; id: string; name: string }[];
 }) {
   const nl = locale === "nl";
   const params = useSearchParams();
-  const product = productIds.find((id) => id === params.get("product"));
-  const industry = concepts.find((id) => id === params.get("industry"));
-  const key = product || industry || "general";
+  const requested = params.get("product");
+  const product =
+    requested === "voice-ai"
+      ? "echo"
+      : requested === "hosting" || requested === "flow"
+        ? requested
+        : productIds.find((id) => id === requested);
+  const plan = params.get("plan");
+  const selectedPlan = plans.find((item) => item.product === product && item.id === plan)?.name;
+  const key = product || "general";
   const topics = [
     { id: "general", label: nl ? "Algemene vraag" : "General enquiry" },
+    { id: "hosting", label: nl ? "Hosting en onderhoud" : "Hosting and maintenance" },
     ...productIds.map((id) => ({
       id,
       label:
@@ -33,10 +39,13 @@ export default function Message({
             : "A custom website"
           : (nl ? "Interesse in " : "Interest in ") + products[id].name,
     })),
-    ...concepts.map((id) => ({ id, label: "Websites · " + sectors[id].name })),
-  ];
+    { id: "flow", label: nl ? "Interesse in Flow" : "Interest in Flow" },
+  ].map((item) =>
+    item.id === product && selectedPlan ? { ...item, label: item.label + " · " + selectedPlan } : item,
+  );
   const [topic, setTopic] = useState(key);
-  const active = productIds.find((id) => id === topic && id !== "websites");
+  const software = productIds.find((id) => id === topic && id !== "websites");
+  const activeName = topic === "flow" ? "Flow" : software && products[software].name;
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
   const [manualDraft, setManualDraft] = useState("");
@@ -47,10 +56,8 @@ export default function Message({
     const data = new FormData(e.currentTarget);
     const subject = topics.find((item) => item.id === data.get("topic"))!.label;
     const updates =
-      active && data.has("updates")
-        ? (nl ? "\nHoud me op de hoogte van " : "\nPlease send me updates about ") +
-          products[active].name +
-          "."
+      activeName && data.has("updates")
+        ? (nl ? "\nHoud me op de hoogte van " : "\nPlease send me updates about ") + activeName + "."
         : "";
     const body =
       message.trim() + updates + "\n\n" + String(data.get("name")).trim() + "\n" + data.get("email");
@@ -137,13 +144,17 @@ export default function Message({
         <textarea
           name="message"
           placeholder={
-            active
+            activeName
               ? nl
-                ? "Wat zou " + products[active].name + " voor je kunnen doen?"
-                : "What would you like " + products[active].name + " to help with?"
-              : nl
-                ? "Wat wil je met je website bereiken?"
-                : "What should your website help you achieve?"
+                ? "Wat zou " + activeName + " voor je kunnen doen?"
+                : "What would you like " + activeName + " to help with?"
+              : topic === "hosting"
+                ? nl
+                  ? "Welke website wil je laten beheren?"
+                  : "Which website would you like us to manage?"
+                : nl
+                  ? "Wat wil je met je website bereiken?"
+                  : "What should your website help you achieve?"
           }
           rows={6}
           required
@@ -152,14 +163,14 @@ export default function Message({
           onChange={(e) => setMessage(e.target.value)}
         />
       </label>
-      {active && (
+      {activeName && (
         <label className="updates">
-          <input type="checkbox" key={active} name="updates" />
+          <input type="checkbox" key={activeName} name="updates" />
           <span>
             {nl
               ? "Zet in mijn bericht dat ik updates wil over "
               : "Include a request for updates about "}
-            {products[active].name}.
+            {activeName}.
           </span>
         </label>
       )}

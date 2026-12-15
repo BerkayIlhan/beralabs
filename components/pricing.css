@@ -1,0 +1,471 @@
+.pricing-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #100d0d;
+}
+.pricing-ambient,
+.pricing-cover::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.pricing-ambient {
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: 0.86;
+  mask-image: radial-gradient(ellipse 52% 72% at 77% 48%, black 7%, transparent 100%);
+}
+.pricing-cover::before {
+  content: "";
+  background: var(--grain) 0 0/170px;
+  opacity: 0.18;
+}
+.pricing-lead {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 55% 45%;
+  padding: clamp(68px, 5.7vw, 100px) var(--gutter);
+  position: relative;
+}
+.pricing-lead > div {
+  position: relative;
+  z-index: 1;
+}
+.pricing h1 {
+  margin: 26px 0 30px;
+  font-size: clamp(54px, 6.65vw, 112px);
+  letter-spacing: -0.064em;
+  line-height: 1;
+  font-weight: 490;
+}
+.pricing h1 em {
+  display: block;
+  color: #e7c6ae;
+  font:
+    italic 400 1.21em/1.04 var(--editorial),
+    serif;
+  letter-spacing: -0.03em;
+}
+.pricing-lead .intro {
+  max-width: 43ch;
+  color: #d0c8c0;
+}
+@media (min-width: 920px) {
+  .pricing-lead .intro span {
+    display: block;
+  }
+}
+.pricing-art {
+  position: absolute;
+  right: 1.6%;
+  width: 49%;
+  max-height: 98%;
+  overflow: visible;
+  mask-image:
+    linear-gradient(90deg, transparent, black 9% 91%, transparent),
+    linear-gradient(transparent, black 4% 92%, transparent);
+  mask-composite: intersect;
+}
+.pricing-glint {
+  stroke-dasharray: 12 110;
+  stroke-dashoffset: 14;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pricing-glint {
+    animation: trace-tread 3s var(--ease) both;
+  }
+  .pricing-art > g:nth-last-of-type(2) .pricing-glint {
+    animation-delay: 0.35s;
+  }
+  .pricing-art > g:last-of-type .pricing-glint {
+    animation-delay: 0.7s;
+  }
+}
+@keyframes trace-tread {
+  to {
+    stroke-dashoffset: -104;
+  }
+}
+.rate-index {
+  border-top: 1px solid var(--line);
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: clamp(32px, 5vw, 85px);
+}
+.rate-index a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: clamp(72px, 5.8vw, 95px);
+  font-size: clamp(15px, 1.22vw, 19px);
+  font-weight: 470;
+  letter-spacing: -0.03em;
+}
+.rate-index a:hover,
+.rate-index a span {
+  color: var(--copper);
+}
+.rate-index > span {
+  color: #c6bbb1;
+  margin-left: auto;
+}
+.service-rates,
+.software-rates .rail {
+  padding: var(--space) var(--gutter);
+}
+.service-rates {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 8%;
+  align-items: start;
+}
+.service-rates + .service-rates {
+  border-top: 1px solid var(--line);
+}
+.pricing .eyebrow span {
+  background: var(--copper);
+}
+.service-rates .eyebrow {
+  color: var(--bronze);
+}
+.service-rates .eyebrow span {
+  background: currentColor;
+}
+.pricing h2 {
+  margin: 24px 0;
+  font-size: clamp(45px, 4.35vw, 74px);
+}
+.service-rates .intro {
+  max-width: 35ch;
+}
+.rate-list details {
+  border-bottom: 1px solid var(--line);
+}
+.rate-list details:first-child {
+  border-top: 1px solid var(--ink);
+}
+.rate-list summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: clamp(18px, 3vw, 54px);
+  padding: clamp(23px, 2.1vw, 36px) 0;
+}
+.rate-list summary::-webkit-details-marker {
+  display: none;
+}
+.rate-toggle,
+.rate-toggle::before {
+  display: block;
+  width: 15px;
+  height: 1.5px;
+  background: currentColor;
+}
+.rate-toggle::before {
+  content: "";
+  transform: rotate(90deg);
+  transition: transform 220ms var(--ease);
+}
+.rate-name,
+.rate-amount,
+.software-rates td {
+  display: block;
+  font-size: clamp(28px, 2.55vw, 43px);
+  font-weight: 485;
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+}
+.rate-amount {
+  text-align: right;
+}
+.rate-amount > span {
+  font-size: 0.5em;
+  letter-spacing: -0.02em;
+}
+.pricing small,
+.tier-label {
+  display: block;
+  font-size: clamp(14px, 1.04vw, 17px);
+  line-height: 1.4;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 7px;
+  letter-spacing: -0.015em;
+}
+.rate-list summary:hover .rate-name,
+.rate-list details[open] .rate-toggle,
+.rate-inclusions li svg {
+  color: var(--bronze);
+}
+.rate-list details[open] .rate-toggle::before {
+  transform: rotate(0);
+}
+.rate-inclusions {
+  padding: 0 0 24px;
+}
+.rate-inclusions ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 24px;
+  font-size: clamp(15px, 1.1vw, 18px);
+}
+.rate-inclusions li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.rate-inclusions li svg {
+  flex: none;
+  margin-top: 0.25em;
+}
+.rate-inclusions .text-link {
+  margin-top: 16px;
+  color: var(--bronze);
+}
+.rate-tax {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.software-rates {
+  background: #120f0e;
+  --muted: #c8c0ba;
+  border-bottom: 1px solid var(--line);
+}
+.software-heading {
+  display: grid;
+  grid-template-columns: 1fr 50%;
+  align-items: end;
+  margin-bottom: clamp(42px, 4vw, 70px);
+}
+.software-heading h2 {
+  margin-bottom: 0;
+}
+.software-heading .intro {
+  max-width: 50ch;
+}
+.software-rates table {
+  width: 100%;
+  table-layout: fixed;
+  border-block: 1px solid #ffffff3d;
+}
+.software-rates tr {
+  border-bottom: 1px solid var(--line);
+}
+.software-rates th {
+  text-align: left;
+  font-weight: 400;
+}
+.software-rates thead th {
+  padding: 20px 0;
+  font-weight: 500;
+}
+.software-rates th:first-child {
+  width: 50%;
+}
+.software-rates thead th:not(:first-child) {
+  font-size: clamp(16px, 1.35vw, 21px);
+  letter-spacing: -0.03em;
+  text-align: right;
+}
+.software-rates tbody th {
+  padding: 36px 8% 26px 0;
+}
+.software-rates td {
+  display: table-cell;
+  vertical-align: top;
+  text-align: right;
+  padding-top: 36px;
+  font-variant-numeric: tabular-nums;
+}
+.tier-label {
+  display: none;
+}
+.rate-product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(28px, 2.55vw, 43px);
+  font-weight: 510;
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+}
+.rate-description,
+.rate-usage {
+  display: block;
+  margin-top: 16px;
+  font-size: clamp(16px, 1.12vw, 18px);
+  color: var(--muted);
+  max-width: 52ch;
+}
+.rate-usage {
+  font-size: 14px;
+  margin-top: 8px;
+  color: #edba99;
+}
+.software-rates .text-link {
+  margin-top: 8px;
+}
+@media (min-width: 761px) and (min-height: 540px) {
+  .service-rates > div:first-child {
+    position: sticky;
+    top: calc(var(--head) + 40px);
+  }
+  .software-rates thead {
+    position: sticky;
+    top: calc(var(--head) + 1px);
+    z-index: 1;
+    background: var(--graphite);
+    box-shadow: 0 1px var(--line);
+  }
+  .software-rates .text-link {
+    scroll-margin-top: 80px;
+  }
+}
+@media (max-width: 990px) {
+  .service-rates {
+    grid-template-columns: 35% 1fr;
+    gap: 6%;
+  }
+  .rate-inclusions ul {
+    grid-template-columns: 1fr;
+  }
+  .pricing h2 {
+    font-size: 4.2vw;
+  }
+  .rate-index {
+    gap: 3.3vw;
+  }
+  .rate-index a {
+    gap: 8px;
+  }
+  .software-rates th:first-child {
+    width: 46%;
+  }
+}
+@media (max-width: 760px) {
+  .pricing-lead {
+    display: block;
+    padding-block: 46px 8px;
+  }
+  .pricing h1 {
+    font-size: clamp(36px, 10.45vw, 69px);
+    margin: 18px 0 20px;
+  }
+  .pricing-lead .intro {
+    max-width: 38ch;
+  }
+  .pricing-art {
+    position: relative;
+    width: min(88%, 380px);
+    margin: 16px auto 6px;
+    right: auto;
+  }
+  .pricing-ambient {
+    mask-image: radial-gradient(ellipse 78% 39% at 60% 60%, black, transparent);
+    object-position: 77% center;
+  }
+  .rate-index {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-bottom: 16px;
+  }
+  .rate-index a {
+    min-height: 50px;
+    border-bottom: 1px solid var(--line);
+    gap: 14px;
+    font-size: 16px;
+  }
+  .rate-index a svg {
+    margin-left: auto;
+  }
+  .rate-index > span {
+    margin: 14px 0 0;
+  }
+  .pricing h2 {
+    font-size: var(--heading);
+    margin: 18px 0;
+  }
+  .service-rates,
+  .software-heading {
+    display: block;
+  }
+  .service-rates .intro {
+    max-width: 50ch;
+  }
+  .rate-list {
+    margin-top: 32px;
+  }
+  .rate-inclusions ul {
+    gap: 7px;
+  }
+  .rate-inclusions {
+    padding-bottom: 14px;
+  }
+  .rate-inclusions .text-link {
+    margin-top: 10px;
+  }
+  .rate-list summary {
+    gap: 12px;
+  }
+  .rate-name,
+  .rate-amount,
+  .software-rates td {
+    font-size: clamp(21px, 5.9vw, 31px);
+  }
+  .pricing small,
+  .tier-label {
+    font-size: 13px;
+  }
+  .software-heading {
+    margin-bottom: 26px;
+  }
+  .software-rates thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .software-rates table,
+  .software-rates tbody {
+    display: block;
+  }
+  .software-rates tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 28px 0;
+  }
+  .software-rates tbody th:first-child {
+    grid-column: 1/-1;
+    width: 100%;
+    padding: 0;
+  }
+  .software-rates td {
+    text-align: left;
+    padding-top: 18px;
+  }
+  .tier-label {
+    display: block;
+    margin: 0 0 6px;
+  }
+  .rate-description {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .rate-list summary {
+    gap: 6px;
+  }
+  .tier-label {
+    font-size: 12px;
+  }
+}

@@ -17,8 +17,6 @@
   --line: #d7d9d0;
   --brand: #ff601e;
   --websites: #ff5e19;
-  --core: #585bda;
-  --pulse: #008163;
   --edge: clamp(20px, 4.35vw, 78px);
   --gutter: clamp(30px, 4.25vw, 76px);
   --max: 1512px;
@@ -30,19 +28,20 @@
 }
 [data-product="websites"] {
   --product: var(--websites);
-  --tint: #ffdfcd;
+  --tint: #ead9ca;
 }
-[data-product="voice-ai"] {
-  --product: #b04629;
-  --tint: #ffdfcd;
+[data-product="echo"],
+[data-product="flow"] {
+  --product: var(--bronze);
+  --tint: #ead9ca;
 }
 [data-product="core"] {
   --product: var(--core);
-  --tint: #dedfff;
+  --tint: var(--control);
 }
 [data-product="pulse"] {
   --product: var(--pulse);
-  --tint: #d3f0e2;
+  --tint: var(--control);
 }
 html {
   scroll-behavior: smooth;
@@ -74,7 +73,7 @@ button {
 }
 ::selection {
   color: var(--ink);
-  background: #ffbc95;
+  background: #e8c3a9;
 }
 :focus-visible {
   outline: 3px solid #1661cc;
@@ -201,19 +200,14 @@ h3 {
 .text-link svg {
   stroke-width: 1.9;
 }
-.action.accent {
-  background: var(--brand);
-  color: var(--ink);
-}
+.action.accent,
 .action.dark {
   background: var(--ink);
-  color: white;
+  color: var(--paper);
 }
-.action.accent:hover {
-  background: #ff753c;
-}
+.action.accent:hover,
 .action.dark:hover {
-  background: #373933;
+  background: #3e342e;
 }
 .action:hover svg,
 .text-link:hover svg,
@@ -255,6 +249,26 @@ h3 {
   height: 1.05em;
   color: var(--product);
   flex-shrink: 0;
+}
+/* The app symbols keep their own ink on the light catalog and demo surfaces. */
+.cross-product,
+.core-desk,
+.inspector {
+  --core-mark: #896322;
+  --pulse-mark: #a44f59;
+  --echo-mark: #995636;
+}
+.product-mark[data-mark="core"] {
+  color: var(--core-mark);
+}
+.product-mark[data-mark="pulse"] {
+  color: var(--pulse-mark);
+}
+.product-mark[data-mark="echo"] {
+  color: var(--echo-mark);
+}
+.product-mark[data-mark="flow"] {
+  color: var(--flow-mark);
 }
 .site-header {
   position: relative;

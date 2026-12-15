@@ -1,10 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 
 export function useNavigation() {
-  const [menu, setMenu] = useState<"products" | "industries" | "mobile" | null>(null);
+  const [menu, setMenu] = useState<"products" | "mobile" | null>(null);
   const header = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const industries = useRef<HTMLButtonElement>(null);
   const mobile = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -14,7 +13,7 @@ export function useNavigation() {
     }
     function escape(e: KeyboardEvent) {
       if (e.key === "Escape") {
-        (menu === "mobile" ? mobile : menu === "industries" ? industries : trigger).current?.focus();
+        (menu === "mobile" ? mobile : trigger).current?.focus();
         setMenu(null);
       }
     }
@@ -34,5 +33,5 @@ export function useNavigation() {
     };
   }, [menu]);
 
-  return { menu, setMenu, header, trigger, industries, mobile };
+  return { menu, setMenu, header, trigger, mobile };
 }

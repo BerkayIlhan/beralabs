@@ -1,13 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ArrowDown, ArrowRight } from "lucide-react";
 import { BrandMark, Eyebrow, ProductName } from "./identity";
-import { trades, brands } from "@/lib/photos";
-import { Portfolio, WebsiteConcept } from "./home/portfolio";
+import { Portfolio } from "./home/portfolio";
 import { FAQ } from "./home/faq";
-import { url, contact, type Concept, type Locale } from "@/lib/home/locales";
-import { availability, productIds, products } from "@/lib/site";
-import { industries } from "@/lib/industries";
+import { url, contact, type Locale } from "@/lib/home/locales";
+import { availability, productIds } from "@/lib/site";
 import type { Content } from "@/lib/products";
 import "./examples.css";
 
@@ -51,11 +48,11 @@ export function Reasons({ locale }: { locale: Locale }) {
         ],
       ];
   return (
-    <section className="reasons">
+    <section className="reasons lab-night">
       <div className="rail pad-lab">
         <div>
           <Eyebrow>{nl ? "Waarom Bera Labs" : "Why Bera Labs"}</Eyebrow>
-          <h2 className="display">{nl ? "Meer dan alleen een website." : "More than a website."}</h2>
+          <h2>{nl ? "Meer dan alleen een website." : "More than a website."}</h2>
           <div className="cut-mark" aria-hidden="true">
             <BrandMark />
           </div>
@@ -73,91 +70,6 @@ export function Reasons({ locale }: { locale: Locale }) {
         </ol>
       </div>
     </section>
-  );
-}
-
-export function Industry({ t, locale: l, id }: Content & { id: Concept }) {
-  const data = industries[l][id],
-    sector = t.sectors[id],
-    nl = l === "nl";
-  return (
-    <div className={"industry industry-" + id}>
-      <section className="rail sector-intro">
-        <div>
-          <Eyebrow>{sector.name}</Eyebrow>
-          <h1 className="display">{data.title}</h1>
-          <p className="intro">{data.lead}</p>
-          <Link className="action dark" href={contact(l, id)}>
-            {data.action}
-            <ArrowUpRight size={17} />
-          </Link>
-        </div>
-        <div className="sector-image">
-          <Image
-            fill
-            preload
-            sizes="(max-width:760px) 96vw, (max-width:1600px) 45vw, 780px"
-            src={trades[id]}
-            alt={sector.alt}
-            placeholder="blur"
-          />
-        </div>
-      </section>
-      <section className="rail pad-lab example-detail ticks">
-        <div className="split-lab">
-          <h2>{data.challenge}</h2>
-          <p className="intro">{data.text}</p>
-        </div>
-        <figure>
-          <div className="concept-window">
-            <WebsiteConcept id={id} t={t.sites} />
-          </div>
-          <figcaption>
-            <span className="mono">
-              {t.sites.preview}　/　{brands[id]}
-            </span>
-            <p>{data.design}</p>
-          </figcaption>
-        </figure>
-        <Link className="text-link" href={url(l, "websites")}>
-          {nl ? "Ontdek onze websites" : "Explore website services"}
-          <ArrowRight size={16} />
-        </Link>
-      </section>
-      <section className="industry-flow">
-        <div className="rail pad-lab">
-          <Eyebrow>
-            {t.journey.label} · {sector.name}
-          </Eyebrow>
-          <h2 className="display">
-            {nl ? "Van eerste vraag tot vervolg." : "From first question to follow-up."}
-          </h2>
-          <p className="story-note">{t.journey.sample}</p>
-          {data.workflow.map(([product, name, copy, example], i) => {
-            const p = productIds.find((id) => products[id].name === product)!;
-            return (
-              <article key={p}>
-                <div>
-                  <span className="mono">
-                    0{i + 1}　/　{t.software.status[availability(p).state]}
-                  </span>
-                  <Link href={url(l, p)}>
-                    <ProductName id={p} />
-                    <ArrowUpRight size={17} />
-                  </Link>
-                </div>
-                <div>
-                  <h3>{name}</h3>
-                  <p>{copy}</p>
-                </div>
-                <div className="event-sample">{example}</div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-      <FAQ t={{ ...t.faq, label: sector.name, items: data.questions.map(([q, a]) => ({ q, a })) }} />
-    </div>
   );
 }
 
@@ -210,29 +122,29 @@ export function Websites({ locale: l, t }: Content) {
       ];
   return (
     <>
-      <section className="rail pad-lab text-hero">
-        <ProductName id="websites" />
-        <h1 className="display">
-          {nl ? "Jouw merk, tot in elk detail." : "Your brand, down to the details."}
-        </h1>
-        <p className="intro">
-          {nl
-            ? "Een website op maat die bezoekers helpt kiezen, boeken of een offerte aanvragen. Wij verzorgen het ontwerp, de techniek en het beheer."
-            : "A custom website that helps visitors choose, book or request a quote. We design it, build it and look after it."}
-        </p>
-        <div className="actions">
-          <Link className="action accent" href={contact(l, "websites")}>
-            {t.hero.secondary}
-            <ArrowUpRight size={17} />
-          </Link>
-          <a className="text-link" href="#showcase">
-            {nl ? "Bekijk de ontwerpen" : "See the concepts"}
-            <ArrowDown size={17} />
-          </a>
-        </div>
-      </section>
+      <div className="lab-night">
+        <section className="rail pad-lab text-hero">
+          <ProductName id="websites" />
+          <h1>{nl ? "Jouw merk, tot in elk detail." : "Your brand, down to the details."}</h1>
+          <p className="intro">
+            {nl
+              ? "Een website op maat die bezoekers helpt kiezen, boeken of een offerte aanvragen. Wij verzorgen het ontwerp, de techniek en het beheer."
+              : "A custom website that helps visitors choose, book or request a quote. We design it, build it and look after it."}
+          </p>
+          <div className="actions">
+            <Link className="action accent" href={contact(l, "websites")}>
+              {t.hero.secondary}
+              <ArrowUpRight size={17} />
+            </Link>
+            <a className="text-link" href="#showcase">
+              {nl ? "Bekijk de ontwerpen" : "See the concepts"}
+              <ArrowDown size={17} />
+            </a>
+          </div>
+        </section>
+      </div>
       <Portfolio t={t} locale={l} onlySites />
-      <section className="rail pad-lab numbered">
+      <section className="rail pad-lab numbered lab-day">
         <div>
           <Eyebrow>{nl ? "Onze aanpak" : "Our approach"}</Eyebrow>
           <h2>{nl ? "Voor en na de lancering." : "Before and after launch."}</h2>
@@ -250,19 +162,23 @@ export function Websites({ locale: l, t }: Content) {
         </ol>
       </section>
       <Reasons locale={l} />
-      <FAQ t={t.faq} />
+      <div className="lab-night">
+        <FAQ t={t.faq} />
+      </div>
     </>
   );
 }
 export function Catalog({ t, locale: l }: Content) {
   return (
     <>
-      <section className="rail pad-lab text-hero">
-        <Eyebrow>{t.nav.solutions}</Eyebrow>
-        <h1 className="display">{t.intro.title}</h1>
-        <p className="intro">{t.intro.body}</p>
-      </section>
-      <section className="rail pad-lab catalog-list">
+      <div className="lab-night">
+        <section className="rail pad-lab text-hero">
+          <Eyebrow>{t.nav.solutions}</Eyebrow>
+          <h1>{t.intro.title}</h1>
+          <p className="intro">{t.intro.body}</p>
+        </section>
+      </div>
+      <section className="rail pad-lab catalog-list lab-day">
         {productIds.map((id) => (
           <Link className="cross-product" key={id} href={url(l, id)}>
             <ProductName id={id} />
@@ -283,17 +199,19 @@ export function About({ t, locale: l }: Content) {
   const nl = l === "nl";
   return (
     <>
-      <section className="rail pad-lab split-lab studio-intro">
-        <div>
-          <Eyebrow>{t.nav.about}</Eyebrow>
-          <h1 className="display">{t.about.title}</h1>
-          <p className="intro">{t.about.text}</p>
-        </div>
-        <div className="brand-imprint" aria-hidden="true">
-          <BrandMark />
-        </div>
-      </section>
-      <section className="rail pad-lab split-lab studio-intro ticks">
+      <div className="lab-night">
+        <section className="rail pad-lab split-lab studio-intro">
+          <div>
+            <Eyebrow>{t.nav.about}</Eyebrow>
+            <h1>{t.about.title}</h1>
+            <p className="intro">{t.about.text}</p>
+          </div>
+          <div className="brand-imprint" aria-hidden="true">
+            <BrandMark />
+          </div>
+        </section>
+      </div>
+      <section className="rail pad-lab split-lab studio-intro lab-day ticks">
         <h2>{nl ? "We beginnen bij het dagelijks werk." : "We start with the working day."}</h2>
         <div>
           <p className="intro">

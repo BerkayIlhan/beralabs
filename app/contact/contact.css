@@ -33,8 +33,9 @@
 .message textarea {
   font-size: 16px;
   font-weight: 400;
-  background: #fff;
-  border: 1px solid #878981;
+  background: var(--shadow);
+  border: 1px solid #747476;
+  color: var(--ivory);
   border-radius: 4px;
   padding: 12px;
   width: 100%;
@@ -102,17 +103,9 @@
   height: 18px;
   flex: none;
   margin-top: 2px;
-  accent-color: var(--ink);
-}
-.contact h1.display {
-  font-size: clamp(50px, 5.9vw, 92px);
+  accent-color: var(--ivory);
 }
 .contact .text-link {
   overflow-wrap: anywhere;
   max-width: 100%;
-}
-@media (max-width: 760px) {
-  .contact h1.display {
-    font-size: clamp(42px, 11vw, 62px);
-  }
 }

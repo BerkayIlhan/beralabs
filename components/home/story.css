@@ -1,7 +1,6 @@
 .salon-story {
-  --line: #393934;
-  background: #191917;
-  color: var(--paper);
+  background: var(--ivory);
+  color: var(--ink);
 }
 .salon-story .rail {
   padding: var(--space) var(--gutter);
@@ -19,11 +18,11 @@
   margin-top: clamp(44px, 4.5vw, 74px);
 }
 .story-steps > div {
-  border-top: 1px solid #484843;
+  border-top: 1px solid var(--line);
   position: relative;
 }
 .story-steps > div:last-child {
-  border-bottom: 1px solid #484843;
+  border-bottom: 1px solid var(--line);
 }
 .story-steps .selected::before {
   content: "";
@@ -35,7 +34,7 @@
   background: var(--brand);
 }
 .story-steps button {
-  color: #b4b4ac;
+  color: var(--muted);
   font-size: clamp(19px, 1.85vw, 30px);
   letter-spacing: -0.035em;
   display: flex;
@@ -48,13 +47,13 @@
 }
 .story-steps .selected button,
 .story-steps button:hover {
-  color: white;
+  color: var(--ink);
 }
 .story-steps .mono {
   font-size: 12px;
 }
 .story-steps .selected .mono {
-  color: #ff8855;
+  color: var(--ink);
 }
 .step-content strong,
 .step-content[aria-hidden="true"] {
@@ -62,7 +61,7 @@
 }
 .story-steps p {
   margin: -6px 0 0 36px;
-  color: #cccac3;
+  color: var(--muted);
   font-size: clamp(15px, 1.17vw, 18px);
   line-height: 1.56;
   max-width: 41ch;
@@ -76,11 +75,11 @@
   display: grid;
   place-items: center;
   padding: 5.5%;
-  height: clamp(398px, 33vw, 512px);
-  border: 1px solid #ffffff0f;
+  min-height: clamp(398px, 33vw, 512px);
+  border: 1px solid var(--line);
   background:
-    radial-gradient(#ffffff20 0.7px, transparent 1px) 0 0/13px 13px,
-    linear-gradient(132deg, #393933, #232321);
+    radial-gradient(#30303238 0.7px, transparent 1px) 0 0/13px 13px,
+    linear-gradient(140deg, #e7e7e4, #cececb);
   container-type: inline-size;
 }
 .story-screen {
@@ -98,7 +97,9 @@
   --product: var(--core);
 }
 .story-screen > * {
-  box-shadow: 0 18px 44px #0002;
+  box-shadow:
+    0 16px 38px #4e29161a,
+    0 1px 3px #4e29161c;
 }
 .salon-book {
   background: #f8f3eb;
@@ -139,7 +140,7 @@
   display: flex;
   align-items: baseline;
   gap: 8px;
-  border-block-start: 1px solid #e6ebe8;
+  border-block-start: 1px solid #e4e0db;
   padding-top: 12px;
   margin-bottom: 14px;
 }
@@ -153,12 +154,12 @@
 }
 .source-row div {
   height: 9px;
-  background: #edf3f0;
+  background: #eeece8;
 }
 .source-row i {
   display: block;
   height: 100%;
-  background: #008163;
+  background: var(--pulse);
 }
 .source-row b {
   text-align: right;
@@ -170,7 +171,7 @@
   gap: 8px;
   flex-wrap: wrap;
   margin-top: auto;
-  border-top: 1px solid #e6ebe8;
+  border-top: 1px solid #e4e0db;
   padding-top: 16px;
   font-size: 13px;
 }
@@ -182,7 +183,7 @@
 }
 .story-controls span {
   font-size: 10px;
-  color: #d4d2cb;
+  color: var(--muted);
   margin-right: auto;
 }
 .story-controls button {
@@ -191,16 +192,16 @@
   width: 44px;
   height: 44px;
   flex: none;
-  border: 1px solid #61615a;
+  border: 1px solid #858582;
   border-radius: 3px;
 }
 .story-controls button:hover {
-  background: #f7f6f2;
-  color: #161615;
+  background: var(--ink);
+  color: var(--paper);
 }
 .story-note {
   margin-top: 32px;
-  color: #adaca5;
+  color: var(--muted);
   font-size: 14px;
   max-width: 65ch;
 }
@@ -243,7 +244,7 @@
     display: contents;
   }
   .story-steps button {
-    border-top: 2px solid #484843;
+    border-top: 2px solid var(--line);
     padding-block: 15px;
     position: relative;
     grid-row: 1;
@@ -294,7 +295,7 @@
     font-size: 13px;
   }
   .story-frame {
-    height: 450px;
+    min-height: 450px;
   }
 }
 @media (max-width: 560px) {
@@ -303,7 +304,7 @@
   }
   .story-frame {
     margin-inline: calc(-1 * var(--gutter));
-    height: 365px;
+    min-height: clamp(365px, 85vw, 425px);
   }
   .story-screen .concept {
     aspect-ratio: 1.32;
@@ -410,14 +411,14 @@
   font-weight: 550;
   min-height: 42px;
   border-bottom: 2px solid transparent;
-  color: #645a54;
+  color: #565658;
 }
 .book-route button[aria-pressed="true"] {
-  border-color: #b7461b;
-  color: #201511;
+  border-color: var(--ink);
+  color: #171718;
 }
 .book-route button:focus-visible {
-  outline-color: #a73817;
+  outline-color: var(--ink);
 }
 .book-route section p {
   padding: 10px;
@@ -426,7 +427,7 @@
 }
 .book-route section p:nth-child(2) {
   color: inherit;
-  background: #f0e2d3;
+  background: #e4e4e1;
 }
 .book-route section b {
   font-size: 13px;

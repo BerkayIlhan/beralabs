@@ -1,2 +1,7 @@
 minimumReleaseAgeExclude:
   - lucide-react@1.91.0
+allowBuilds:
+  esbuild: true
+  workerd: true
+# Windows without symlink rights cannot bundle the default linked layout with OpenNext.
+nodeLinker: hoisted

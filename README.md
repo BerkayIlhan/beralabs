@@ -17,12 +17,13 @@ Open [the local website](http://localhost:3000). Run `pnpm lint`, `pnpm typechec
 
 Dutch uses the unprefixed routes and English uses `/en`. The switcher keeps the current page and contact topic, and saves the language in the `bera-language` cookie for one year. Returning English visitors are redirected from `/` to `/en`. Other explicit URLs retain their language.
 
-[Page IDs and public paths](lib/home/locales.ts) drive the English routes, language links and sitemap. [The shared renderer](components/pages.tsx) selects the content and metadata. See [the homepage dictionaries](lib/home), [product demonstrations](lib/products.ts) and [industry content](lib/industries.ts). The former website-builder URL redirects to Websites. The site uses the original three-layer illustration and brand symbols.
+[Page IDs and public paths](lib/home/locales.ts) drive the English routes, language links and sitemap. [The shared renderer](components/pages.tsx) selects the content and metadata. See [the homepage dictionaries](lib/home) and [product demonstrations](lib/products.ts). The former website-builder URL redirects to Websites. The site uses the original three-layer illustration and brand symbols.
 
 [Concept photography and generation prompts](assets/home/README.md)
 
 ## Configuration
 
+- Edit [lib/pricing.ts](lib/pricing.ts) for the plans on `/pricing` and `/en/pricing`. Enter euro amounts excluding VAT. The opening prices use the lowest price for each service. Keep the Dutch and English inclusions in sync. Core, Pulse, Echo and Flow prices are indicative monthly amounts until launch.
 - Manage the short name, full company name and product records in [lib/site.ts](lib/site.ts). The logo and product marks are rendered in [components/identity.tsx](components/identity.tsx). Update [the favicon](app/icon.svg) if changing the logo.
 - [app/globals.css](app/globals.css) defines the shared design tokens, grid, navigation and product themes. Product artwork lives beside the components that use it.
 - Websites is available. The three software products start with `availability: { state: "in-development" }`. When a real destination exists, use `{ state: "early-access", url: "…" }` or `{ state: "available", url: "…" }` with the verified product URL. Review the product copy and examples before changing status.

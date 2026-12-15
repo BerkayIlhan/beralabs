@@ -1,5 +1,5 @@
 .web-service,
-.lab-sectors {
+.expertise {
   padding: var(--space) var(--gutter);
   border-top: 1px solid var(--line);
 }
@@ -54,10 +54,7 @@
   position: relative;
   overflow: hidden;
   padding: 5.7% 11% 0;
-  background: #bc5828;
-  background-image:
-    radial-gradient(ellipse at 87% -10%, #ffe898 0%, transparent 68%),
-    linear-gradient(25deg, #4c1609, #e86b29 60%, #f3914c);
+  background: linear-gradient(34deg, #141415, #303032 60%, #212123);
 }
 .concept-stage::before,
 .brand-imprint::after {
@@ -65,16 +62,16 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)' opacity='.44'/%3E%3C/svg%3E");
+  background-image: var(--grain);
   background-size: 170px;
   mix-blend-mode: overlay;
 }
 .concept-window {
-  box-shadow: 0 12px 54px #2b0d0052;
+  box-shadow: 0 14px 42px #0005;
   animation: replace 0.42s var(--ease);
 }
 .concept-stage figcaption {
-  color: #fff;
+  color: var(--ivory);
   font-size: 11px;
   padding: 18px 0 22px;
   position: relative;
@@ -233,49 +230,101 @@
   color: white;
   background: #151714;
 }
-.lab-sectors h2 {
-  margin-top: 22px;
-}
-.trades {
+.expertise-lead {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.6%;
-  margin-top: 44px;
+  grid-template-columns: 58% 1fr;
+  align-items: end;
+  gap: 5%;
 }
-.trade-photo {
-  position: relative;
-  aspect-ratio: 1/1.1;
-  overflow: hidden;
-  background: #e6ded2;
-}
-.trade-photo img {
-  object-fit: cover;
-  transition: transform 0.65s var(--ease);
-}
-.trades article:is(:hover, :focus-within) img {
-  transform: scale(1.035);
-}
-.trades h3 {
+.expertise h2 {
   margin-top: 24px;
-  font-size: clamp(23px, 2.1vw, 34px);
+  font-size: clamp(36px, 4vw, 68px);
 }
-.trades p {
-  margin: 14px 0 8px;
-  line-height: 1.55;
+.expertise h2 em {
+  display: block;
+  color: var(--bronze);
+  font:
+    italic 400 1.16em/1.05 var(--editorial),
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+.expertise .intro {
+  max-width: 40ch;
+  text-wrap: pretty;
+}
+.expertise ol {
+  margin-top: clamp(48px, 5vw, 84px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(36px, 3.8vw, 64px) 5%;
+}
+.expertise li {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  position: relative;
+}
+.expertise li::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 26px;
+  height: 1px;
+  background: var(--bronze);
+}
+.expertise .mono {
+  color: var(--bronze);
+}
+.expertise h3 {
+  font-size: clamp(23px, 2.1vw, 35px);
+  margin: 22px 0 10px;
+}
+.expertise li p {
+  max-width: 35ch;
   color: var(--muted);
-  max-width: 36ch;
+  font-size: clamp(16px, 1.14vw, 19px);
+  line-height: 1.5;
+  text-wrap: pretty;
 }
-.trades article {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+@media (max-width: 980px) {
+  .expertise-lead {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .expertise h2 {
+    font-size: var(--heading);
+  }
+  .expertise .intro {
+    max-width: 58ch;
+  }
+  .expertise ol {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
-.trades article .trade-photo {
-  width: 100%;
-}
-.trades .text-link {
-  margin-top: auto;
-  font-size: 14px;
+@media (max-width: 640px) {
+  .expertise h2 {
+    font-size: clamp(34px, 9.6vw, 48px);
+    margin-top: 18px;
+  }
+  .expertise ol {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 36px;
+  }
+  .expertise li {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    align-items: baseline;
+    row-gap: 7px;
+    padding-top: 20px;
+  }
+  .expertise h3 {
+    margin: 0;
+  }
+  .expertise li p {
+    grid-column: 2;
+  }
 }
 @media (max-width: 980px) {
   .web-header {
@@ -283,12 +332,6 @@
   }
   .concept-stage {
     padding: 5% 6% 0;
-  }
-  .trades h3 {
-    font-size: 21px;
-  }
-  .trades p {
-    font-size: 15px;
   }
 }
 @media (max-width: 760px) {
@@ -318,26 +361,6 @@
   .concept-stage figcaption {
     font-size: 9px;
     padding-block: 12px 14px;
-  }
-  .trades {
-    grid-template-columns: 1fr;
-    gap: 36px;
-    margin-top: 30px;
-  }
-  .trades h3 {
-    font-size: 27px;
-    margin-top: 18px;
-  }
-  .trade-photo {
-    aspect-ratio: 1.23;
-  }
-  .trade-photo img {
-    object-position: center 55%;
-  }
-  .trades p {
-    max-width: 48ch;
-    font-size: 16px;
-    margin-block: 10px 4px;
   }
 }
 @container (max-width:500px) {

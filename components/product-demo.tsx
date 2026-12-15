@@ -7,6 +7,7 @@ import { ProductName, Eyebrow } from "./identity";
 import { CoreDesk, PulseDesk, CallDesk, Explorer, IndustryLens } from "./preview";
 import { Opportunity } from "./workflow";
 import { SalonStory } from "./home/salon-story";
+import { ProductTitle } from "./home/product-title";
 
 type Detail = Content & { id: SoftwareId };
 
@@ -29,20 +30,22 @@ function Lead({ id, t, locale: l, detail = false }: { detail?: boolean } & Detai
       : "Explore ";
   const Heading = detail ? "h1" : "h2";
   const title = headlines[l][id];
-  const separator = title.indexOf(". ");
+  const separator = title.search(/[.,] /);
+  const label = (
+    <>
+      <ProductName id={id} />
+      <span className="mono">{t.software.status[state.state]}</span>
+    </>
+  );
   return (
     <div className="lab-lead">
-      <div className="product-id">
-        <ProductName id={id} />
-        <span className="mono">{t.software.status[state.state]}</span>
-      </div>
+      {detail ? <div className="product-id">{label}</div> : <ProductTitle>{label}</ProductTitle>}
       <Heading className={detail ? "display" : ""}>
         {separator < 0 ? (
           title
         ) : (
           <>
-            {title.slice(0, separator + 1)}{" "}
-            {detail ? <em>{title.slice(separator + 2)}</em> : title.slice(separator + 2)}
+            {title.slice(0, separator + 1)} <em>{title.slice(separator + 2)}</em>
           </>
         )}
       </Heading>
@@ -50,12 +53,12 @@ function Lead({ id, t, locale: l, detail = false }: { detail?: boolean } & Detai
       {id === "pulse" && (
         <p className="lead-detail">
           {nl
-            ? "Pulse krijgt een eigen plek in Core, met een basisversie en betaalde uitbreidingen."
-            : "Pulse will be part of Core, with essential reports and optional paid upgrades."}
+            ? "Gebruik Pulse straks zelfstandig of koppel Core om te zien welke bezoeken leiden tot boekingen en aankopen."
+            : "Use Pulse on its own or connect Core to see which visits lead to bookings and purchases."}
         </p>
       )}
       <div className="actions">
-        <Link className={"action " + (id === "core" || detail ? "on-ink" : "dark")} href={action}>
+        <Link className="action on-ink" href={action}>
           {actionText + products[id].name}
           <ArrowUpRight size={17} />
         </Link>
@@ -77,6 +80,7 @@ function Showcase({ id, t, locale, detail = false }: Detail & { detail?: boolean
       className={"product-stage " + (detail ? "full-product" : "home-product")}
       data-product={id}
     >
+      {id === "echo" && <span id="voice-ai" aria-hidden="true" className="absolute top-0" />}
       <div className="rail pad-lab split-lab">
         <Lead id={id} t={t} locale={locale} detail={detail} />
         <figure className="device-stage">
@@ -99,24 +103,24 @@ function Showcase({ id, t, locale, detail = false }: Detail & { detail?: boolean
 }
 export function Software(props: Content) {
   return (
-    <>
+    <div className="software">
       <Showcase {...props} id="core" />
       <Showcase {...props} id="pulse" />
-      <Showcase {...props} id="voice-ai" />
-    </>
+      <Showcase {...props} id="echo" />
+    </div>
   );
 }
 
 function Models({ locale: l, id }: Detail) {
   const nl = l === "nl",
     pulse = id === "pulse",
-    voice = id === "voice-ai";
+    voice = id === "echo";
   const rows = pulse
     ? nl
       ? [
           [
             "Pulse Basic",
-            "De belangrijkste bezoek- en conversiecijfers. Bedoeld als onderdeel van de bijpassende Core-abonnementen.",
+            "De belangrijkste bezoek- en conversiecijfers voor je website. Straks zelfstandig te gebruiken en ook voorzien bij bepaalde Core-abonnementen.",
           ],
           [
             "Pulse Pro",
@@ -130,7 +134,7 @@ function Models({ locale: l, id }: Detail) {
       : [
           [
             "Pulse Basic",
-            "Essential traffic and conversion reports, intended to be included with eligible Core plans.",
+            "Track visits and conversions on a standalone plan. We also plan to include Pulse Basic with eligible Core subscriptions.",
           ],
           [
             "Pulse Pro",
@@ -146,7 +150,7 @@ function Models({ locale: l, id }: Detail) {
         ? [
             [
               "De eerste vraag",
-              "Voice AI moet telefoontjes in meerdere talen kunnen aannemen. Antwoorden over diensten, prijzen en veelgestelde vragen komen uit informatie die jij goedkeurt.",
+              "Echo moet telefoontjes in meerdere talen kunnen aannemen. Antwoorden over diensten, prijzen en veelgestelde vragen komen uit informatie die jij goedkeurt.",
             ],
             [
               "Een vrije plek",
@@ -154,13 +158,13 @@ function Models({ locale: l, id }: Detail) {
             ],
             [
               "De juiste collega",
-              "Als je zelf nodig bent, kan Voice AI doorverbinden. Na het gesprek komen een samenvatting en transcript bij het klantdossier. Alleen toegestane vervolgstappen mogen automatisch starten.",
+              "Als je zelf nodig bent, kan Echo doorverbinden. Na het gesprek komen een samenvatting en transcript bij het klantdossier. Alleen toegestane vervolgstappen mogen automatisch starten.",
             ],
           ]
         : [
             [
               "Answer the first question",
-              "Voice AI is designed to take incoming calls in multiple languages, answering questions about services, prices and policies using information you approve.",
+              "Echo is designed to take incoming calls in multiple languages, answering questions about services, prices and policies using information you approve.",
             ],
             [
               "Find a time",
@@ -183,7 +187,7 @@ function Models({ locale: l, id }: Detail) {
             ],
             [
               "Koppel op jouw tempo",
-              "Voor passende Core-abonnementen is Pulse Basic voorzien. Je kunt later kiezen voor uitgebreidere analyses of Voice AI koppelen aan je agenda en klantgegevens.",
+              "Voor passende Core-abonnementen is Pulse Basic voorzien. Je kunt later kiezen voor uitgebreidere analyses of Echo koppelen aan je agenda en klantgegevens.",
             ],
           ]
         : [
@@ -197,7 +201,7 @@ function Models({ locale: l, id }: Detail) {
             ],
             [
               "Connect when it suits you",
-              "Eligible Core plans are intended to include Pulse Basic. Upgrade your analytics or connect Voice AI to the calendar and customer records when you need them.",
+              "Eligible Core plans are intended to include Pulse Basic. Upgrade your analytics or connect Echo to the calendar and customer records when you need them.",
             ],
           ];
   return (
@@ -241,15 +245,15 @@ function Models({ locale: l, id }: Detail) {
   );
 }
 
-function VoiceIndustries({ locale: l, t }: Content) {
+function EchoIndustries({ locale: l, t }: Content) {
   const nl = l === "nl";
   return (
-    <section className="voice-uses">
+    <section className="echo-uses">
       <div className="rail pad-lab">
         <Eyebrow>{nl ? "In de praktijk" : "In practice"}</Eyebrow>
         <h2 className="display">{nl ? "Je aandacht bij de klant." : "Stay with the customer."}</h2>
         {(["salon", "motor", "coach"] as const).map((key, i) => (
-          <Link className="use-line" key={key} href={url(l, key)}>
+          <div className="use-line" key={key}>
             <b>{t.sectors[key].name}</b>
             <span>
               {
@@ -266,8 +270,7 @@ function VoiceIndustries({ locale: l, t }: Content) {
                     ])[i]
               }
             </span>
-            <ArrowUpRight size={19} />
-          </Link>
+          </div>
         ))}
       </div>
     </section>
@@ -279,7 +282,7 @@ export function Product(props: Detail) {
   return (
     <>
       <Showcase {...props} detail />
-      {id !== "voice-ai" && (
+      {id !== "echo" && (
         <>
           <Explorer locale={l} product={id} />
           <Opportunity locale={l} pulse={id === "pulse"} />
@@ -287,12 +290,12 @@ export function Product(props: Detail) {
       )}
       {id === "core" && <IndustryLens locale={l} />}
       <Models {...props} />
-      {id === "voice-ai" && <VoiceIndustries locale={l} t={t} />}
+      {id === "echo" && <EchoIndustries locale={l} t={t} />}
       {id === "core" && <SalonStory t={t} locale={l} />}
       <section className="rail pad-lab next-products">
         <Eyebrow>{l === "nl" ? "Sluit aan op" : "Connects with"}</Eyebrow>
         <div>
-          {(["websites", "core", "pulse", "voice-ai"] as const)
+          {(["websites", "core", "pulse", "echo"] as const)
             .filter((other) => other !== id)
             .map((other) => (
               <Link className="cross-product" key={other} href={url(l, other)}>

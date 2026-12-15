@@ -13,12 +13,12 @@ export const headlines: Record<Locale, Record<SoftwareId, string>> = {
   nl: {
     core: "Je hele onderneming. Eén platform.",
     pulse: "Begrijp wat jouw bedrijf laat groeien.",
-    "voice-ai": "Je bedrijf blijft bereikbaar. Ook als jij bezig bent.",
+    echo: "Je bedrijf blijft bereikbaar. Ook als jij bezig bent.",
   },
   en: {
     core: "Your whole business. One platform.",
     pulse: "See what makes your business grow.",
-    "voice-ai": "Stay available, even when you’re busy.",
+    echo: "Stay available, even when you’re busy.",
   },
 };
 
@@ -88,7 +88,7 @@ export const coreModules: Record<Locale, Module[]> = {
       label: "Automatisering",
       title: "Laat Core vooruitkijken.",
       description:
-        "Met inzichten van Pulse en informatie uit actieve modules kan een persoonlijke AI-assistent kansen signaleren. Voice AI en automatische processen voeren alleen taken uit waarvoor jij toestemming geeft.",
+        "Met inzichten van Pulse en informatie uit actieve modules kan een persoonlijke AI-assistent kansen signaleren. Echo en automatische processen voeren alleen taken uit waarvoor jij toestemming geeft.",
       example: "Opvolging",
       rows: [
         ["Signaal", "Agenda vrij"],
@@ -162,7 +162,7 @@ export const coreModules: Record<Locale, Module[]> = {
       label: "Automation",
       title: "Help your team plan ahead.",
       description:
-        "A personal AI assistant can use Pulse insights and active modules to spot opportunities. Only the actions you authorise can be carried out by Voice AI or automated workflows.",
+        "A personal AI assistant can use Pulse insights and active modules to spot opportunities. Only the actions you authorise can be carried out by Echo or automated workflows.",
       example: "Follow-up",
       rows: [
         ["Signal", "Open slots"],

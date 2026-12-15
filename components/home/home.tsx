@@ -1,80 +1,105 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { company, products, productIds } from "@/lib/site";
+import { company } from "@/lib/site";
 import { url, contact, type Locale } from "@/lib/home/locales";
 import type { HomeCopy } from "@/lib/home/nl";
-import Layers from "../layers";
+import { Ecosystem, BookingLayers } from "./ecosystem";
 import { BrandMark, Eyebrow } from "../identity";
-import Landscape from "./landscape";
+import copper from "@/assets/copper-wide.webp";
+import { Flow, Framework } from "./flow";
 import { Portfolio } from "./portfolio";
 import { Software } from "../product-demo";
 import { Reasons } from "../examples";
 import { SalonStory } from "./salon-story";
 import { FAQ } from "./faq";
+function Expertise({ copy }: { copy: HomeCopy["expertise"] }) {
+  return (
+    <section id="expertise" className="rail lab-day expertise" aria-labelledby="expertise-title">
+      <div className="expertise-lead">
+        <div>
+          <Eyebrow>{copy.label}</Eyebrow>
+          <h2 id="expertise-title">
+            {copy.title} <em>{copy.focus}</em>
+          </h2>
+        </div>
+        <p className="intro">{copy.body}</p>
+      </div>
+      <ol>
+        {copy.items.map(([name, description], index) => (
+          <li key={name}>
+            <span className="mono" aria-hidden="true">
+              0{index + 1}
+            </span>
+            <h3>{name}</h3>
+            <p>{description}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 export function Home({ locale, copy: t }: { locale: Locale; copy: HomeCopy }) {
   return (
     <>
-      <section className="lab-hero">
-        <div className="hero-type">
+      <section className="lab-hero lab-night">
+        <div className="hero-type rail">
           <Eyebrow>{company.fullName}</Eyebrow>
-          <h1 className="display">
-            {t.hero.first}
-            <span className="period">.</span>
-            <br />
-            {t.hero.lead} <em>{t.hero.focus}</em>
-            <span className="period">.</span>
+          <h1>
+            {t.hero.first}.{" "}
+            <em>
+              {t.hero.lead} {t.hero.focus}.
+            </em>
           </h1>
           <p className="intro">{t.hero.text}</p>
           <div className="actions">
             <a className="action accent" href="#solutions">
               {t.hero.cta} <ArrowDown size={17} />
             </a>
-            <Link href={contact(locale, "websites")} className="text-link">
+            <Link href={contact(locale, "websites")} className="action outline-action">
               {t.hero.secondary}
               <ArrowUpRight size={17} />
             </Link>
           </div>
         </div>
-        <Landscape />
+        <Image
+          className="hero-art"
+          src={copper}
+          alt=""
+          unoptimized
+          loading="eager"
+          fetchPriority="high"
+        />
+        <Framework />
       </section>
-      <section className="rail lab-solutions ticks" id="solutions">
-        <span id="products" className="old-target" aria-hidden="true" />
-        <div className="solution-intro">
-          <Eyebrow>{t.nav.solutions}</Eyebrow>
-          <h2>{t.intro.title}</h2>
-          <p className="intro">{t.intro.body}</p>
-          <nav className="quick-links" aria-label={t.nav.solutions}>
-            {productIds.map((id) => (
-              <a href={"#" + id} key={id}>
-                {products[id].name}
-                <ArrowDown size={14} />
-              </a>
-            ))}
-          </nav>
-        </div>
-        <Layers alt={t.intro.alt} />
-      </section>
+      <Ecosystem t={t} />
       <Portfolio t={t} locale={locale}>
+        <BookingLayers t={t} />
         <Software t={t} locale={locale} />
         <SalonStory t={t} locale={locale} />
+        <Flow locale={locale} />
+        <Reasons locale={locale} />
       </Portfolio>
-      <Reasons locale={locale} />
-      <section id="about" className="rail lab-about ticks">
-        <div className="brand-imprint" aria-hidden="true">
-          <BrandMark />
-        </div>
-        <div>
-          <Eyebrow>{t.nav.about}</Eyebrow>
-          <h2 className="display">{t.about.title}</h2>
-          <p>{t.about.text}</p>
-          <p>{t.about.detail}</p>
-          <Link className="text-link" href={url(locale, "about")}>
-            {t.about.link}
-            <ArrowUpRight size={16} />
-          </Link>
-        </div>
-      </section>
-      <FAQ t={t.faq} />
+      <Expertise copy={t.expertise} />
+      <div className="lab-night">
+        <section id="about" className="rail lab-about ticks">
+          <div className="brand-imprint" aria-hidden="true">
+            <BrandMark />
+          </div>
+          <div>
+            <Eyebrow>{t.nav.about}</Eyebrow>
+            <h2>{t.about.title}</h2>
+            <p>{t.about.text}</p>
+            <p>{t.about.detail}</p>
+            <Link className="text-link" href={url(locale, "about")}>
+              {t.about.link}
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </section>
+        <FAQ t={t.faq} />
+      </div>
     </>
   );
 }

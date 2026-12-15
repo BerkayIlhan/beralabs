@@ -68,6 +68,9 @@ function RecordView({ t, locale: l, index }: { t: HomeCopy; locale: Locale; inde
             </>
           ) : (
             <>
+              <div>
+                <b>Flow</b> → Core
+              </div>
               <div>Noor de Wit</div>
               <div>{nl ? "Laatste bezoek · 6 weken geleden" : "Last visit · 6 weeks ago"}</div>
               <div>{nl ? "Geen volgende afspraak" : "No upcoming booking"}</div>
@@ -99,12 +102,12 @@ function Booking({ t, locale: l }: { t: HomeCopy; locale: Locale }) {
           Website
         </button>
         <button aria-pressed={voice} onClick={() => setVoice(true)}>
-          Voice AI
+          Echo
         </button>
       </nav>
       {voice ? (
         <section aria-live="polite">
-          <small>Salon Lune · Voice AI</small>
+          <small>Salon Lune · Echo</small>
           <p>{sample.lines[1]}</p>
           <p>{sample.lines[2]}</p>
           <b>{sample.result}</b>
@@ -183,7 +186,7 @@ export function SalonStory({ t, locale }: { t: HomeCopy; locale: Locale }) {
     group.current?.querySelectorAll("button")[next]?.focus();
   }
   return (
-    <section className="salon-story">
+    <section className="salon-story lab-day">
       <div className="rail">
         <Eyebrow>{t.journey.label}</Eyebrow>
         <h2>{t.journey.title}</h2>

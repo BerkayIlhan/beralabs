@@ -26,6 +26,7 @@ export function ProductMark({ id }: { id: ProductId }) {
   return (
     <svg
       className="product-mark"
+      data-mark={id}
       viewBox="0 0 32 32"
       width="32"
       height="32"
@@ -33,6 +34,25 @@ export function ProductMark({ id }: { id: ProductId }) {
       aria-hidden="true"
     >
       <path d={products[id].mark} />
+    </svg>
+  );
+}
+export function FlowMark() {
+  return (
+    <svg
+      className="product-mark"
+      data-mark="flow"
+      width="32"
+      height="32"
+      viewBox="0 0 32 32"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M1 22C13 22 12 4 25 4H31M1 27H6C19 27 16 10 29 10H31M1 16C10 16 8 4 17 4M15 27C24 27 21 16 31 16"
+        stroke="currentColor"
+        strokeWidth="3.3"
+      />
     </svg>
   );
 }

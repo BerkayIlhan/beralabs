@@ -61,7 +61,7 @@
   padding: 12px 10px;
   border-radius: 4px;
   font-size: clamp(13px, 3cqi, 15px);
-  border: 1px solid #e9e9ee;
+  border: 1px solid #e6e3df;
 }
 .times time {
   font-weight: 520;
@@ -77,24 +77,24 @@
   color: #646471;
 }
 .times button:hover {
-  border-color: #b9b8fa;
+  border-color: var(--core-accent);
 }
 .times [aria-pressed="true"],
 .times [data-selected="true"] {
-  border-color: #b2b1f5;
-  background: #f0f0ff;
+  border-color: var(--core-accent);
+  background: #efece6;
   box-shadow: inset 3px 0 0 var(--core);
 }
 .times [aria-pressed="true"] :is(time, svg),
 .times [data-selected="true"] :is(time, svg) {
-  color: #4648b8;
+  color: var(--core);
 }
 .client-note {
   display: flex;
   gap: 12px;
   align-items: center;
   margin-top: 18px;
-  border-top: 1px solid #e9e9ed;
+  border-top: 1px solid #e6e3df;
   padding-top: 16px;
   animation: replace 0.26s var(--ease);
 }
@@ -107,8 +107,8 @@
   border-radius: 50%;
   font-weight: 550;
   font-size: 13px;
-  color: #4344a2;
-  background: #e4e3ff;
+  color: var(--core);
+  background: var(--control);
 }
 .client-note small {
   font-size: 12px;
@@ -124,11 +124,11 @@
   display: flex;
   justify-content: space-between;
   gap: 6px;
-  border-top: 1px solid #e6ebe8;
+  border-top: 1px solid #e4e0db;
   padding: 16px 0 6px;
 }
 .report-ui dt {
-  color: #575e5c;
+  color: #57534e;
   font-size: 13px;
 }
 .report-ui dd,
@@ -141,8 +141,8 @@
 .traffic {
   color: var(--pulse);
   margin: 14px 6px 0 30px;
-  background: linear-gradient(to bottom, #dee8e3 1px, transparent 1px) 0 0/100% calc(100% / 3);
-  border-bottom: 1px solid #dee8e3;
+  background: linear-gradient(to bottom, #dedbd6 1px, transparent 1px) 0 0/100% calc(100% / 3);
+  border-bottom: 1px solid #dedbd6;
   flex: 1;
   position: relative;
   min-height: 102px;
@@ -157,7 +157,7 @@
 .traffic-axis {
   position: absolute;
   inset: -0.65em auto -0.65em -30px;
-  color: #565f5b;
+  color: #57534e;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -179,7 +179,7 @@
   display: flex;
   justify-content: space-between;
   font-size: 11px;
-  color: #565f5b;
+  color: #57534e;
   margin-top: 10px;
 }
 @container (max-width:425px) {

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ArrowRight, ArrowDownRight, Layers3, Phone, CalendarDays } from "lucide-react";
 import Image from "next/image";
 import { trades } from "@/lib/photos";
+import salon from "@/assets/home/salon.png";
 import { concepts } from "@/lib/home/locales";
 import { ProductMark } from "./identity";
 import { Report, Schedule } from "./home/software";
@@ -32,7 +33,7 @@ export function Choices({
   );
 }
 
-function ListView({ view, brand = false }: { view: Module; brand?: boolean }) {
+function ListView({ view, brand = false }: { view: Pick<Module, "rows">; brand?: boolean }) {
   return (
     <div className="module-list">
       {brand && (
@@ -54,17 +55,38 @@ function ListView({ view, brand = false }: { view: Module; brand?: boolean }) {
 }
 
 export function CoreDesk({ t, locale: l, wide = false }: Content & { wide?: boolean }) {
+  const nl = l === "nl";
+  const [website, brand, customers, team, marketing, flow] = coreModules[l];
+  const store: Pick<Module, "example" | "rows"> = {
+    example: nl ? "Bestelling #1042" : "Order #1042",
+    rows: nl
+      ? [
+          ["Product", "Shampoo · 250 ml"],
+          ["Voorraad", "8 stuks"],
+          ["Betaling", "Voldaan"],
+          ["Afhalen", "Salon Lune"],
+        ]
+      : [
+          ["Product", "Shampoo · 250 ml"],
+          ["Stock", "8 left"],
+          ["Payment", "Paid"],
+          ["Collection", "Salon Lune"],
+        ],
+  };
+  const tabs = [
+    { id: "overview", label: nl ? "Overzicht" : "Overview" },
+    { id: "schedule", label: t.software.day },
+    { id: "brand", label: brand.label, context: "Brand Identity", view: brand },
+    { id: "customers", label: customers.label, context: "CRM", view: customers },
+    { id: "marketing", label: marketing.label, context: "Content Studio", view: marketing },
+    { id: "studio", label: "Website Studio", context: "Playground", view: website },
+    { id: "shop", label: nl ? "Webshop" : "Shop", context: nl ? "Webshop" : "Shop", view: store },
+    { id: "team", label: "Team", context: "Team", view: team },
+    { id: "flow", label: "Flow", context: "Flow", view: flow },
+  ] as const;
   const [index, set] = useState(0);
-  const nl = l === "nl",
-    modules = coreModules[l];
-  const items = [
-    nl ? "Overzicht" : "Overview",
-    t.software.day,
-    modules[1].label,
-    modules[2].label,
-    modules[4].label,
-  ];
-  const view = modules[[0, 3, 1, 2, 4][index]];
+  const current = tabs[index];
+  const open = (id: typeof current.id) => set(tabs.findIndex((tab) => tab.id === id));
   return (
     <div className="core-desk desk" data-product="core">
       <div className="desk-bar">
@@ -73,70 +95,92 @@ export function CoreDesk({ t, locale: l, wide = false }: Content & { wide?: bool
         <span>{t.software.date}</span>
         <i>SL</i>
       </div>
-      <Choices label={nl ? "Werkruimte" : "Workspace"} items={items} index={index} onSelect={set} />
-      <div className="desk-body" key={index}>
-        {index === 1 ? (
-          <Schedule t={t.software} />
-        ) : index === 0 ? (
-          <>
-            <div className="desk-summary">
-              <div>
-                <span>{t.software.bookings}</span>
-                <b>03</b>
-                <small>{nl ? "vandaag" : "today"}</small>
-              </div>
-              <div>
-                <span>{nl ? "Aanvragen" : "Enquiries"}</span>
-                <b>12</b>
-                <small>{nl ? "via de site" : "via website"}</small>
-              </div>
-              <div>
-                <span>{nl ? "Terugkerend" : "Returning"}</span>
-                <b>64%</b>
-                <small>Pulse</small>
-              </div>
-            </div>
-            <div className="desk-event">
-              <CalendarDays size={20} />
-              <span>
-                <b>09:00　Noor de Wit</b>
-                <small>{t.software.treatments[0]} · 45 min</small>
-              </span>
-              <button onClick={() => set(1)} aria-label={t.software.day}>
-                <ArrowRight size={17} />
-              </button>
-            </div>
-            <div className="desk-event">
-              <Layers3 size={20} />
-              <span>
-                <b>{nl ? "Zomercampagne" : "Summer campaign"}</b>
-                <small>{nl ? "Website en e-mail · Concept" : "Website and email · Draft"}</small>
-              </span>
-              <button onClick={() => set(4)} aria-label={modules[4].label}>
-                <ArrowRight size={17} />
-              </button>
-            </div>
-            {wide && (
-              <div className="desk-event">
-                <ProductMark id="pulse" />
+      <div className="work-area">
+        <Choices
+          label={nl ? "Werkruimte" : "Workspace"}
+          items={tabs.map((tab) => tab.label)}
+          index={index}
+          onSelect={set}
+        />
+        <div className="desk-body" key={index}>
+          {current.id === "schedule" ? (
+            <Schedule t={t.software} />
+          ) : current.id === "overview" ? (
+            <>
+              <button type="button" className="studio-open" onClick={() => open("studio")}>
+                <Image src={salon} alt="" sizes="72px" width={72} height={48} />
                 <span>
-                  <b>{nl ? "Terugkerende klanten" : "Returning customers"}</b>
-                  <small>
-                    {nl ? "Pulse · Nieuwe kans voor opvolging" : "Pulse · New follow-up opportunity"}
-                  </small>
+                  <b>Website Studio</b>
+                  <small>{nl ? "Behandelingen · Versie 3" : "Treatments · Version 3"}</small>
                 </span>
-                <button aria-label={modules[2].label} onClick={() => set(3)}>
+                <ArrowRight size={16} />
+              </button>
+              <div className="desk-summary">
+                <div>
+                  <span>{t.software.bookings}</span>
+                  <b>03</b>
+                  <small>{nl ? "vandaag" : "today"}</small>
+                </div>
+                <div>
+                  <span>{nl ? "Aanvragen" : "Enquiries"}</span>
+                  <b>12</b>
+                  <small>{nl ? "via de site" : "via website"}</small>
+                </div>
+                <div>
+                  <span>{nl ? "Terugkerend" : "Returning"}</span>
+                  <b>64%</b>
+                  <small>Pulse</small>
+                </div>
+              </div>
+              <div className="desk-event">
+                <CalendarDays size={20} />
+                <span>
+                  <b>09:00　Noor de Wit</b>
+                  <small>{t.software.treatments[0]} · 45 min</small>
+                </span>
+                <button onClick={() => open("schedule")} aria-label={t.software.day}>
                   <ArrowRight size={17} />
                 </button>
               </div>
-            )}
-          </>
-        ) : (
-          <>
-            <h3>{view.example}</h3>
-            <ListView view={view} brand={index === 2} />
-          </>
-        )}
+              <div className="desk-event">
+                <Layers3 size={20} />
+                <span>
+                  <b>{nl ? "Zomercampagne" : "Summer campaign"}</b>
+                  <small>{nl ? "Website en e-mail · Concept" : "Website and email · Draft"}</small>
+                </span>
+                <button onClick={() => open("marketing")} aria-label={marketing.label}>
+                  <ArrowRight size={17} />
+                </button>
+              </div>
+              {wide && (
+                <div className="desk-event">
+                  <ProductMark id="pulse" />
+                  <span>
+                    <b>{nl ? "Terugkerende klanten" : "Returning customers"}</b>
+                    <small>
+                      {nl ? "Pulse · Nieuwe kans voor opvolging" : "Pulse · New follow-up opportunity"}
+                    </small>
+                  </span>
+                  <button aria-label={customers.label} onClick={() => open("customers")}>
+                    <ArrowRight size={17} />
+                  </button>
+                </div>
+              )}
+            </>
+          ) : (
+            <>
+              {current.id === "studio" && (
+                <div className="studio-cover">
+                  <Image src={salon} alt="" fill sizes="(max-width:760px) 80vw, 410px" />
+                  <span>Salon Lune</span>
+                </div>
+              )}
+              <p className="workspace-label mono">{current.context}</p>
+              <h3>{current.view.example}</h3>
+              <ListView view={current.view} brand={current.id === "brand"} />
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -199,8 +243,9 @@ function PulseData({ view, index, locale: l }: { view: Module; index: number; lo
 
 export function PulseDesk({ t, locale: l }: Content) {
   const [index, set] = useState(0);
+  const nl = l === "nl";
   const views = pulseViews[l];
-  const items = [t.software.analysis, ...views.map((v) => v.label)];
+  const items = [t.software.analysis, ...views.map((v) => v.label), "A/B"];
   return (
     <div className="pulse-desk desk" data-product="pulse">
       <div className="desk-bar">
@@ -217,6 +262,28 @@ export function PulseDesk({ t, locale: l }: Content) {
       <div key={index} className="desk-body">
         {index === 0 ? (
           <Report t={t.software} locale={l} />
+        ) : index === items.length - 1 ? (
+          <div className="experiment">
+            <p className="mono">{nl ? "Testvoorstel · Mobiel" : "Proposed test · Mobile"}</p>
+            <h3>
+              {nl
+                ? "Wanneer toon je de eerste vrije plek?"
+                : "When should visitors see the first available slot?"}
+            </h3>
+            <div>
+              <b>A</b>
+              {nl ? "Na de keuze van een stylist" : "After selecting a stylist"}
+            </div>
+            <div>
+              <b>B</b>
+              {nl ? "Direct bij de behandeling" : "Next to each treatment"}
+            </div>
+            <p>
+              {nl
+                ? "Vergelijk per variant hoeveel bezoekers hun boeking afronden."
+                : "Compare the share of visitors who complete a booking in each version."}
+            </p>
+          </div>
         ) : (
           <>
             <div className="report-heading">
@@ -224,6 +291,14 @@ export function PulseDesk({ t, locale: l }: Content) {
               <small>{t.software.periods[0]}</small>
             </div>
             <PulseData view={views[index - 1]} index={index - 1} locale={l} />
+            {index === 1 && (
+              <button className="test-link" onClick={() => set(items.length - 1)}>
+                {nl
+                  ? "117 boekingen afgebroken · Bekijk A/B-test"
+                  : "117 incomplete bookings · Explore A/B test"}{" "}
+                <ArrowRight size={15} />
+              </button>
+            )}
           </>
         )}
       </div>
@@ -289,20 +364,23 @@ export function Explorer({ locale: l, product }: { locale: Locale; product: "cor
   );
 }
 
-export function Soundprint() {
+function Soundprint({ sample }: { sample: number }) {
   return (
     <div className="soundprint" aria-hidden="true">
       {Array.from({ length: 98 }, (_, i) => {
         const peak = [
           0.15, 0.42, 0.18, 0.78, 0.62, 0.97, 0.36, 0.15, 0.23, 0.55, 0.37, 0.83, 0.26, 0.41, 0.13,
-        ][Math.floor(i / 7)];
+        ][(Math.floor(i / 7) + sample * 4) % 15];
         return (
           <i
             key={i}
             style={{
               height:
-                Math.round(4 + peak * (52 + 44 * Math.abs(Math.sin(i * 2.08) * Math.cos(i * 0.29)))) +
-                "%",
+                Math.round(
+                  4 +
+                    peak *
+                      (52 + 44 * Math.abs(Math.sin(i * 2.08 + sample) * Math.cos(i * 0.29 + sample))),
+                ) + "%",
             }}
           />
         );
@@ -316,13 +394,13 @@ export function CallDesk({ locale: l }: { locale: Locale }) {
   const nl = l === "nl",
     view = calls[l][index];
   return (
-    <div className="call-desk desk" data-product="voice-ai">
+    <div className="call-desk desk" data-product="echo">
       <div className="desk-bar">
         <Phone size={15} />
         <b>Salon Lune</b>
         <span>{nl ? "Voorbeeldgesprek" : "Sample call"}</span>
       </div>
-      <Soundprint />
+      <Soundprint sample={index} />
       <Choices
         label={nl ? "Gesprek" : "Call"}
         items={calls[l].map((c) => c.label)}
@@ -332,12 +410,15 @@ export function CallDesk({ locale: l }: { locale: Locale }) {
       <div className="call-lines" key={index} aria-live="polite">
         {view.lines.map((line, i) => (
           <div key={line}>
-            <b>{i % 2 ? (nl ? "Beller" : "Caller") : "Voice AI"}</b>
+            <b>{i % 2 ? (nl ? "Beller" : "Caller") : "Echo"}</b>
             <span>{line}</span>
           </div>
         ))}
         <div className="call-result">
-          <ArrowDownRight size={17} /> {index === 2 ? "Voice AI" : "Core"}　·　{view.result}
+          <ArrowDownRight size={17} />{" "}
+          <span>
+            {index === 2 ? "Echo" : "Core"} · {view.result}
+          </span>
         </div>
       </div>
     </div>

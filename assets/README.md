@@ -1,10 +1,14 @@
 # Artwork
 
-Both images were generated for this website with the built-in image generation tool. Next Image serves responsive derivatives of these originals. The SVG guide marks, leaders, labels, brand marks, editor controls, scheduling grid and reports are authored separately in the site.
+The original layers and studio images were generated for this website. Next Image serves responsive derivatives of the studio images. The SVG guide marks, leaders, labels, brand marks, editor controls, scheduling grid and reports are authored separately in the site.
+
+## Copper artwork
+
+The homepage and shared footer reuse [copper-wide.webp](copper-wide.webp) from the supplied `reference1.png`. Flow uses [copper-vertical.webp](copper-vertical.webp) from `reference2.png`. Each is a full-size WebP at quality 96, served directly to preserve fine grain. The third reference informed the perspective drawing only. The previous watercolor artwork is retained separately.
 
 ## [layers.png](layers.png)
 
-This transparent image forms the base of the homepage diagram. If replacing it, update the hit areas in [components/layers.tsx](../components/layers.tsx).
+This transparent render is retained as the original reference. The homepage now draws the three plates in [components/layers.tsx](../components/layers.tsx) as independent SVG layers. Each plate and its label share one link, so their click targets follow the animation.
 
 ### Generation prompt
 

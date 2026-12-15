@@ -1,0 +1,439 @@
+/* Extend the hero rails through a single perspective scene. */
+.ecosystem.lab-night,
+.booking-layers.lab-night {
+  --horizon: clamp(125px, 12vw, 205px);
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+.ecosystem.lab-night {
+  background: linear-gradient(var(--shadow), #140e0f 31%, #120d0d 68%, #231614);
+}
+.ecosystem::before,
+.ecosystem::after,
+.booking-layers::before,
+.booking-layers::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  inset: 0;
+  z-index: -1;
+}
+.ecosystem::before,
+.booking-layers::before {
+  background: var(--grain) 0 0/170px;
+  opacity: 0.13;
+}
+.ecosystem::after,
+.booking-layers::after {
+  top: auto;
+  height: var(--horizon);
+  background:
+    linear-gradient(transparent 66%, #efe7dc),
+    radial-gradient(
+      ellipse 71% 112% at 76% 108%,
+      #fff5dc 12%,
+      #f1cbb0b0 44%,
+      #d7845340 70%,
+      transparent 96%
+    ),
+    linear-gradient(transparent, #4a2d2444 28%, #664738a8 53%, #bc9784 75%, #efe7dc);
+}
+.eco-layout {
+  padding: clamp(54px, 4.2vw, 80px) 0 calc(var(--horizon) + clamp(14px, 2vw, 38px));
+  display: grid;
+  grid-template-columns: 29% 26% 38% 7%;
+  grid-template-areas: "heading heading websites ." "core pulse automation .";
+  isolation: isolate;
+}
+.eco-layout::after,
+.booking-layers .rail::before {
+  content: "";
+  position: absolute;
+  inset: auto -1px 0;
+  height: var(--horizon);
+  border-inline: 1px solid #21171132;
+  mask-image: linear-gradient(transparent, black);
+  pointer-events: none;
+}
+.eco-layout #products {
+  position: absolute;
+  top: 0;
+}
+.eco-heading {
+  grid-area: heading;
+  padding: clamp(25px, 2.4vw, 48px) var(--gutter) clamp(44px, 4vw, 76px);
+}
+.eco-heading .eyebrow {
+  color: #d7cfc9;
+}
+.eco-heading h2 {
+  margin: 23px 0;
+  font-size: clamp(40px, 4.35vw, 74px);
+  max-width: 16ch;
+}
+.eco-heading p:last-child {
+  color: #bdb8b5;
+  font-size: clamp(16px, 1.19vw, 19px);
+  max-width: 43ch;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.eco-link {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: clamp(28px, 2.7vw, 46px);
+  justify-content: flex-end;
+  min-width: 0;
+  --product: var(--ivory);
+}
+.eco-index {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  color: #b9aca6;
+  margin-bottom: auto;
+  padding-bottom: clamp(28px, 3vw, 54px);
+  font-weight: 400;
+  font-size: 12px;
+}
+.eco-index svg {
+  font-size: 25px;
+}
+.eco-name {
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+  font-size: clamp(34px, 2.95vw, 53px);
+  font-weight: 485;
+  letter-spacing: -0.052em;
+  line-height: 1.1;
+}
+.eco-name svg {
+  stroke-width: 1.55;
+  color: #d5c6bf;
+  width: 0.58em;
+  height: 0.58em;
+  transition:
+    transform 0.28s var(--ease),
+    color 0.25s;
+}
+.eco-description {
+  color: #bdb8b5;
+  font-size: clamp(15px, 1.17vw, 19px);
+  margin-top: 12px;
+  letter-spacing: -0.018em;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+.eco-websites {
+  grid-area: websites;
+  min-height: min(25.5vw, 420px);
+  padding: clamp(30px, 3.2vw, 58px);
+  background: linear-gradient(118deg, #c7794c0a, #f3b08712 56%, #f3b08706);
+  box-shadow: inset 0 0 0 1px #ffcfad4a;
+}
+.eco-websites::before {
+  content: "";
+  pointer-events: none;
+  z-index: -2;
+  position: absolute;
+  inset: -12% -55% -41% -42%;
+  background: radial-gradient(ellipse 44% 45% at 54% 46%, #a8502a65, #6927132b 59%, transparent);
+}
+.eco-websites .eco-index {
+  color: #ecdacc;
+}
+.eco-websites .eco-index svg {
+  font-size: clamp(36px, 3.4vw, 56px);
+}
+.eco-websites .eco-name {
+  font-size: clamp(44px, 4.45vw, 80px);
+}
+.eco-websites .eco-description {
+  color: #e1d5ce;
+  max-width: 30ch;
+}
+.eco-space {
+  position: absolute;
+  width: 350%;
+  height: 300%;
+  inset: -50% auto auto -175%;
+  z-index: -1;
+  pointer-events: none;
+  color: #f8d2ba50;
+  mask-image:
+    radial-gradient(ellipse 13% 12% at 57% 41%, #0001 10%, #0003 58%, black),
+    linear-gradient(90deg, transparent 6%, #0002 30%, black 50%, black 80%, transparent),
+    linear-gradient(transparent 12%, black 19%, black 50%, transparent 89%);
+  mask-composite: intersect;
+}
+.eco-space path,
+.eco-space rect {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 0.85px;
+}
+.eco-core,
+.eco-pulse {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(28px, 2.7vw, 48px) clamp(32px, 3.2vw, 56px);
+}
+.eco-core {
+  grid-area: core;
+  margin-left: var(--gutter);
+  padding-left: 0;
+}
+.eco-pulse {
+  grid-area: pulse;
+  border-left: 1px solid var(--line);
+}
+.eco-automation {
+  grid-area: automation;
+  align-self: center;
+  padding: 14px 0 0 clamp(30px, 3.2vw, 58px);
+}
+.eco-automation .eco-link {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px clamp(18px, 2vw, 36px);
+  padding: clamp(22px, 1.9vw, 34px) 0;
+}
+.eco-automation .eco-link + .eco-link {
+  border-top: 1px solid var(--line);
+}
+.eco-automation .eco-index {
+  padding: 0;
+  margin: 0;
+}
+.eco-automation .eco-index svg {
+  font-size: 20px;
+}
+.eco-automation .eco-name {
+  font-size: clamp(26px, 2.15vw, 36px);
+}
+.eco-automation .eco-description {
+  grid-column: 2;
+  margin: 0;
+  font-size: clamp(14px, 1.09vw, 18px);
+}
+.eco-link:is(:hover, :focus-visible) .eco-name svg {
+  color: var(--ivory);
+  transform: translate(3px, 3px);
+}
+.eco-link:is(:hover, :focus-visible) {
+  --product: #ffcbab;
+}
+.eco-link .product-mark {
+  transition: color 0.25s;
+}
+.eco-edges {
+  opacity: 0.65;
+  transition: opacity 0.35s ease;
+}
+.eco-websites:is(:hover, :focus-visible) .eco-edges {
+  opacity: 1;
+}
+.eco-websites:hover {
+  background-color: #ffb48c0a;
+}
+.ecosystem + .web-service {
+  border-top: none;
+  /* Continue the warm paper through the gutters without widening the content rail. */
+  border-image: linear-gradient(#efe7dc, var(--ivory) 34% 78%, #efe7dc) fill 0 / 0 / 0 100vw;
+  padding-block: clamp(38px, 3.5vw, 62px);
+}
+.ecosystem + .web-service::before,
+.ecosystem + .web-service::after {
+  top: 0;
+  left: -1px;
+  height: 100%;
+  width: 1px;
+  background: var(--line);
+}
+.ecosystem + .web-service::after {
+  left: auto;
+  right: -1px;
+}
+/* A worked example follows the gallery and leads into the software demos. */
+.booking-layers.lab-night {
+  background:
+    radial-gradient(ellipse 32% 42% at 29% 56%, #41251b70, transparent),
+    linear-gradient(#231614, #121214 calc(var(--horizon) + 60px));
+}
+/* Turn the same horizon back towards the stack, including its side rails. */
+.booking-layers::after,
+.booking-layers .rail::before {
+  top: 0;
+  bottom: auto;
+  transform: rotate(180deg);
+}
+.booking-layers .rail {
+  display: grid;
+  grid-template-columns: 49% 51%;
+  align-items: center;
+  padding-block: calc(var(--horizon) + 18px) clamp(34px, 3.5vw, 64px);
+}
+.booking-layers .layers {
+  grid-area: 1/1;
+  justify-items: center;
+}
+.booking-layers .layers::before {
+  inset: 0;
+}
+.booking-copy {
+  padding: 30px var(--gutter) 30px clamp(20px, 3vw, 56px);
+}
+.booking-copy h2 {
+  font-size: clamp(38px, 3.4vw, 60px);
+  margin: 22px 0 32px;
+}
+.booking-copy dl > div {
+  display: grid;
+  grid-template-columns: 24% 1fr;
+  gap: 3%;
+  padding: 16px 0;
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.5;
+  border-top: 1px solid var(--line);
+  transition: border-color 0.35s;
+}
+.booking-copy dt {
+  font-weight: 550;
+  transition: color 0.35s;
+}
+.booking-layers:has(.websites:is(:hover, :focus-visible)) .booking-copy dl > :first-child,
+.booking-layers:has(.core:is(:hover, :focus-visible)) .booking-copy dl > :nth-child(2),
+.booking-layers:has(.pulse:is(:hover, :focus-visible)) .booking-copy dl > :last-child {
+  color: var(--copper);
+  border-color: var(--deep-copper);
+}
+.booking-copy dd {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+@media (max-width: 1050px) {
+  .eco-layout {
+    grid-template-columns: 29% 26% 41% 4%;
+  }
+  .eco-automation .eco-link {
+    column-gap: 12px;
+  }
+  .eco-automation .eco-index {
+    gap: 9px;
+  }
+  .eco-automation {
+    padding-left: 22px;
+  }
+  .eco-link {
+    padding-right: 20px;
+  }
+  .eco-heading h2 {
+    font-size: 4.7vw;
+  }
+  .ecosystem + .web-service .web-header {
+    align-items: start;
+  }
+  .booking-copy dl > div {
+    grid-template-columns: 28% 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .ecosystem.lab-night,
+  .booking-layers.lab-night {
+    --horizon: 102px;
+  }
+  .eco-layout {
+    padding: 36px var(--gutter) calc(var(--horizon) + 18px);
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "heading heading" "websites websites" "core pulse" "automation automation";
+  }
+  .eco-heading {
+    padding: 0 0 40px;
+    max-width: 36rem;
+  }
+  .eco-heading h2 {
+    font-size: clamp(32px, 8.7vw, 54px);
+    margin: 20px 0 16px;
+  }
+  .eco-heading p:last-child {
+    font-size: 16px;
+  }
+  .eco-websites {
+    min-height: clamp(244px, 57vw, 315px);
+    padding: 24px;
+  }
+  .eco-websites .eco-name {
+    font-size: clamp(38px, 9vw, 54px);
+  }
+  .eco-space {
+    opacity: 0.86;
+  }
+  .eco-index {
+    gap: 10px;
+    font-size: 11px;
+    padding-bottom: 24px;
+  }
+  .eco-name {
+    font-size: 30px;
+  }
+  .eco-description {
+    font-size: 15px;
+    margin-top: 8px;
+  }
+  .eco-core,
+  .eco-pulse {
+    justify-content: flex-start;
+    padding: 28px 14px 28px 0;
+    margin: 0;
+    border-top: none;
+  }
+  .eco-core .eco-index,
+  .eco-pulse .eco-index {
+    margin: 0;
+  }
+  .eco-pulse {
+    padding-inline: 18px 0;
+  }
+  .eco-automation {
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .eco-automation .eco-link {
+    column-gap: 20px;
+    padding: 20px 0;
+  }
+  .eco-automation .eco-name {
+    font-size: 23px;
+  }
+  .booking-layers .rail {
+    grid-template-columns: 1fr;
+    padding-block: calc(var(--horizon) + 32px) 22px;
+  }
+  .booking-copy {
+    padding: 0 var(--gutter);
+  }
+  .booking-copy h2 {
+    font-size: var(--heading);
+    margin-block: 18px 26px;
+  }
+  .booking-layers .layers {
+    grid-area: auto;
+  }
+  .booking-copy dl > div {
+    grid-template-columns: 25% 1fr;
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .eco-websites {
+    padding: 20px;
+  }
+  .eco-description {
+    font-size: 14px;
+  }
+  .booking-copy dl > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

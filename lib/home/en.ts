@@ -10,13 +10,13 @@ export const en: HomeCopy = {
     close: "Close menu",
     language: "Language",
     solutions: "Solutions",
-    industries: "Industries",
+    pricing: "Pricing",
     about: "About us",
     contact: "Get in touch",
     websites: "Custom design, development and care.",
     core: "One modular workspace for your business.",
     pulse: "Analytics, monitoring and insights.",
-    "voice-ai": "A digital receptionist for your business.",
+    echo: "A digital receptionist for your business.",
   },
   hero: {
     first: "A stronger website",
@@ -28,13 +28,29 @@ export const en: HomeCopy = {
   },
   intro: {
     title: "From your website to your daily work.",
-    body: "Start with a website or keep your current one. We’re developing Core for day-to-day operations, Pulse for insights and Voice AI for calls. Choose which parts you want to connect as they become available.",
+    body: "Start with a new website or keep the one you have. We’re building Core to run everyday operations, Pulse to measure results and Echo to take calls. Flow will help you act on what you learn.",
     alt: "Three layers showing a website, calendar and chart for Websites, Core and Pulse.",
+  },
+  ecosystem: {
+    intro:
+      "We build custom websites. The software we’re developing will also work with the site you have today.",
+    websites: "Show customers your work and let them book an appointment.",
+    core: "Manage your calendar, customers and website in one place.",
+    pulse: "See how people find you and where they drop off.",
+    echo: "Answers calls and books appointments.",
+    flow: "Turns insights into suggested actions.",
+    booking: "One booking, three layers.",
+    choose: "A customer picks a treatment and a time online.",
+    plan: "The booking appears in your calendar and on the customer’s record.",
+    measure: "See how many visitors complete a booking.",
   },
   sites: {
     title: "A website that feels like you.",
     body: "We design around your brand, optimise for search and speed, and make booking or requesting a quote easy on any screen. We can also look after hosting, maintenance and improvements.",
     cta: "Discuss your website",
+    future: "In development · Edit your own website with Core",
+    studio:
+      "Website Studio will let you manage copy, photography and branding. Choose approved components and layouts in Core Playground, preview on desktop and mobile, then publish or restore an earlier version. We’re also developing an integrated shop and A/B testing with Pulse.",
     selector: "Concept websites",
     preview: "Concept design",
     salon: {
@@ -63,11 +79,10 @@ export const en: HomeCopy = {
     },
   },
   software: {
-    core: "Bring your website, brand, customers, bookings and marketing together in Core. Add modules and automate routine work as your business grows.",
+    core: "Manage your website, branding and customer records in one place. Add scheduling, team management, an online shop or loyalty campaigns as you grow. Flow will help you decide what to do next.",
     pulse:
-      "Connect website traffic and search performance with customer behaviour and business results. See what brings customers in and what keeps them coming back.",
-    "voice-ai":
-      "While you’re with a customer, your digital receptionist could answer questions, arrange bookings and pass important calls to you.",
+      "Find out how customers reach you and where they drop off. Pulse will track search visibility, site health and competitors. Compare two versions of a page with an A/B test.",
+    echo: "While you’re with a customer, Echo could answer questions, book or reschedule appointments and flag calls that need a personal follow-up.",
     status: {
       "in-development": "In development",
       "early-access": "Early access",
@@ -122,7 +137,7 @@ export const en: HomeCopy = {
       },
       {
         label: "Online or by phone",
-        text: "She books Thursday at 09:00. With Voice AI, she could book the same slot over the phone.",
+        text: "She books Thursday at 09:00. With Echo, she could book the same slot over the phone.",
       },
       {
         label: "On the calendar",
@@ -138,36 +153,43 @@ export const en: HomeCopy = {
       },
       {
         label: "Following up",
-        text: "Six weeks later, Core spots that Noor hasn’t booked again. Her stylist decides whether to send a reminder.",
+        text: "Six weeks later, Flow notices in Core that Noor hasn’t rebooked and drafts a reminder. Her stylist decides whether to send it.",
       },
     ],
     time: "Selected time",
     confirmation: "Appointment booked",
   },
   sectors: {
-    title: "Who we design for.",
-    cta: "Explore this industry",
     salon: {
       name: "Salons & beauty",
-      text: "Show your treatments and make it easy for clients to choose an appointment.",
       alt: "A stylist combing a client’s hair.",
     },
     motor: {
       name: "Automotive & detailing",
-      text: "Show the difference between services, from a first polish to paint correction.",
-      alt: "A detailer polishing the bonnet of a classic car.",
     },
     coach: {
       name: "Sport & coaching",
-      text: "Give people a feel for your training sessions and invite them to meet you.",
-      alt: "A coach guiding a client through a kettlebell exercise.",
     },
+  },
+  expertise: {
+    label: "Our expertise",
+    title: "Every business is different.",
+    focus: "Your website should be too.",
+    body: "From independent professionals to growing organisations, we build websites that fit your brand, your audience and your ambitions, whatever your industry.",
+    items: [
+      ["Bespoke design", "A distinctive look that reflects your brand."],
+      ["Performance", "Fast, responsive websites built to work on every device."],
+      ["Search visibility", "A solid technical foundation for SEO."],
+      ["Hosting & maintenance", "Reliable infrastructure and ongoing care."],
+      ["Conversion", "A clear path from first visit to enquiry or sale."],
+      ["Built for growth", "A website that can evolve as your business grows."],
+    ],
   },
   about: {
     title: "We’re Bera Labs.",
     text: "We bring design, software engineering and cloud infrastructure together to build custom websites and software for business owners.",
     detail:
-      "With Core, Pulse and Voice AI, we’re developing a single platform where you’ll be able to manage bookings and customer relationships, track performance and automate routine tasks.",
+      "With Core, Pulse, Echo and Flow, we’re developing a single platform where you’ll be able to manage bookings and customer relationships, track performance and automate routine tasks.",
     link: "More about Bera Labs",
   },
   faq: {
@@ -176,7 +198,7 @@ export const en: HomeCopy = {
     items: [
       {
         q: "Can I just get a website?",
-        a: "Yes. We design and build standalone websites. Core, Pulse and Voice AI are optional.",
+        a: "Yes. We design and build standalone websites. Core, Pulse and Echo are optional.",
       },
       {
         q: "Can I keep my existing domain name?",
@@ -205,7 +227,8 @@ export const en: HomeCopy = {
     ],
   },
   footer: {
-    title: "Let’s get to know you.",
+    title: "Let’s",
+    focus: "get to know you.",
     text: "Tell us about your business and what you’d like to improve. Together we’ll find the right approach.",
     about: "A technology company building custom websites and business software.",
     company: "Company",
